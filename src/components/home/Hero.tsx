@@ -137,7 +137,7 @@ const Hero = ({ ready }: { ready: boolean }) => {
           </span>
         </h1>
         <p className="mt-5 font-display text-[clamp(1.35rem,2.3vw,2.25rem)] font-semibold leading-tight tracking-[-0.02em] text-teal-ink lg:mt-7 lg:text-[min(2.1vw,2.25rem)]">
-          {profile.role} at {profile.company}
+          {profile.headline}
         </p>
         <p className="lead mt-4 !max-w-[41ch]">
           I build email, chat and trading products that people use together, from the React screen down to the servers.

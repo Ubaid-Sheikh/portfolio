@@ -1,5 +1,7 @@
 export const profile = {
   name: "Ubaidullah",
+  /** Under my name on the home page. */
+  headline: "Full Stack Software Developer",
   role: "Full Stack Developer",
   company: "QuantumRonics",
   location: "Rawalpindi, Pakistan",
