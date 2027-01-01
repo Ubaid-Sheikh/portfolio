@@ -37,10 +37,11 @@ All self-hosted with Fontsource. Sizes are the classes `.display-xl`, `.display-
 
 ## 4. Component Stylings
 
-- **Dock** (`Dock.tsx`): the only navigation. A floating toolbar, down the left side from 1024px and along the bottom below that. The navy tile slides to the current page. Small thin icons only, no labels. The name slides out on hover or keyboard focus.
+- **Dock** (`Dock.tsx`): the only navigation. A floating toolbar, down the left side from 1024px and along the bottom below that. The navy tile slides to the current page. Small thin icons only, no labels. The name slides out on hover or keyboard focus. WhatsApp and Instagram sit after a thin line, in teal. Search is hidden on phones.
 - **Open to Work** (`OpenToWork.tsx`): teal tag in the top right corner of every page. Links to Contact.
 - **Quick menu** (`CommandMenu.tsx`): Opened by the search icon, Ctrl K or Cmd K. Pages, projects, links, copy email.
 - **Buttons**: `.btn-navy` main, `.btn-line` second, `.btn-white` on dark. All have hover, press, focus and disabled states.
+- **Footer** (`Footer.tsx`): navy. The page (`.sheet`) lifts off it like a curtain on wide screens. Link columns, local time, and the name in giant letters that get heavier near the pointer (`BigName.tsx`).
 - **Frame** (`Frame.tsx`): selection box with four handles. One on each page, around the title.
 - **Window** (`Window.tsx`): app window for illustrations, light or dark.
 - **Project card** (`.spot`): the border lights up around the cursor.

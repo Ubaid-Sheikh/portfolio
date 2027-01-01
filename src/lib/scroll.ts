@@ -29,12 +29,19 @@ export const jumpTo = (target: HTMLElement | number) => {
   else window.scrollTo(0, to);
 };
 
-/** Glides until the element is on screen. "start" puts it at the top. */
-export const glideTo = (element: HTMLElement, place: "start" | "visible") => {
-  const { top, bottom } = element.getBoundingClientRect();
-  const below = bottom - window.innerHeight + 40;
-  if (place === "visible" && below <= 0) return;
-  const to = window.scrollY + (place === "start" ? top - 16 : below);
-  if (lenis) lenis.scrollTo(to, { duration: 1.3 });
+/** Glides to a position, or to an element. "visible" moves only as far as needed. */
+export const glideTo = (target: HTMLElement | number, place: "start" | "visible" = "start") => {
+  let to: number;
+  if (typeof target === "number") {
+    to = target;
+  } else {
+    const { top, bottom } = target.getBoundingClientRect();
+    const below = bottom - window.innerHeight + 40;
+    if (place === "visible" && below <= 0) return;
+    to = window.scrollY + (place === "start" ? top - 16 : below);
+  }
+  // Long trips take a little longer, up to a limit.
+  const duration = Math.min(2.2, 1.1 + Math.abs(to - window.scrollY) / 5000);
+  if (lenis) lenis.scrollTo(to, { duration });
   else window.scrollTo(0, to);
 };

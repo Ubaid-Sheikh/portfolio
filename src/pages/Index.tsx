@@ -19,7 +19,7 @@ const Index = () => {
   return (
     <>
       <PageLoader onDone={handleDone} />
-      <main>
+      <main className="sheet">
         <Hero ready={ready} />
         <Projects />
         <System />

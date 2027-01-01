@@ -17,7 +17,7 @@ interface PageLayoutProps {
 
 const PageLayout = ({ title, intro, file, code, children }: PageLayoutProps) => (
   <>
-    <main>
+    <main className="sheet">
       <header data-cursor="You" className="relative overflow-hidden border-b border-line">
         <DotGrid />
         <OpenToWork />

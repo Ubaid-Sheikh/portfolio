@@ -313,6 +313,51 @@
     opacity: 1;
   }
 
+  /* The page is a sheet lying on top of the footer */
+  .sheet {
+    display: flow-root;
+    position: relative;
+    z-index: 10;
+    overflow: clip;
+    border-radius: 0 0 clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px);
+    background: rgb(var(--white));
+  }
+
+  /* Hides a hairline of white that rounding can leave under a colored section */
+  .sheet > section:last-child {
+    margin-bottom: -1px;
+  }
+
+  .uncover {
+    margin-top: calc(-1 * clamp(24px, 3vw, 44px));
+    padding-top: clamp(24px, 3vw, 44px);
+  }
+
+  /* Only where the whole footer fits on the screen */
+  @media (min-width: 1024px) and (min-height: 760px) {
+    .uncover {
+      position: sticky;
+      bottom: 0;
+    }
+  }
+
+  .foot-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 40px;
+  }
+
+  .foot-link > span {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 0.4s var(--ease-out);
+  }
+
+  .foot-link:hover > span {
+    background-size: 100% 1.5px;
+  }
+
   /* Skills as keys on a keyboard */
   .key {
     display: inline-flex;
