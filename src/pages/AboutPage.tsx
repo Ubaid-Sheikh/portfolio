@@ -26,8 +26,8 @@ const AboutPage = () => (
           <Rise className="max-w-[13ch]">I build the whole path, from the button to the database</Rise>
           <div className="lead space-y-5 lg:pt-3">
             <p>
-              At {profile.company} I build backend services and real-time systems with Node.js, PostgreSQL, Redis and
-              RabbitMQ. I also put them into production, on Debian servers behind HAProxy.
+              At {profile.company} I build backend services and real-time systems with Node.js, Python, PostgreSQL,
+              Redis and RabbitMQ. I also run them in production on Debian servers, with a backup ready to take over.
             </p>
             <p>
               I work on the front as well. I wrote a webmail interface in React from scratch, and built two iPhone apps in
@@ -35,7 +35,8 @@ const AboutPage = () => (
             </p>
             <p>
               Before that I studied cyber security. For my final year project I built TrapShield, a dashboard that watches
-              network traffic and filters out attacks.
+              network traffic and filters out attacks. I use the same thinking at work, to protect the admin portal and the
+              sign-in.
             </p>
           </div>
         </div>

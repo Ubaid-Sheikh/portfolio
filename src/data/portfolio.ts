@@ -32,14 +32,15 @@ export const projects: Project[] = [
     title: "Enterprise email platform",
     context: "Built at QuantumRonics",
     summary:
-      "A full email client in the class of Outlook, Thunderbird and Gmail. I customized iRedMail and SOGo, then replaced the SOGo screens with a webmail interface written from scratch in React.",
+      "A complete email platform for companies, with a web client in the class of Outlook, Thunderbird and Gmail. I wrote the webmail interface from scratch in React.",
     details: [
-      "S/MIME encryption for signed and private mail",
-      "Mailbox migration from Zimbra and Microsoft Exchange",
-      "Active Directory sync and bulk user creation",
-      "A customized admin portal",
+      "Sends, receives, filters and stores mail, with spam and virus scanning",
+      "S/MIME encryption, and a mail archive for each user",
+      "Secure sign-in with CAPTCHA, location rules, app passwords and Face ID",
+      "Mailbox migration from other mail platforms, Active Directory sync and bulk user creation",
+      "An admin portal with audit logs and IP blocking",
     ],
-    tools: ["React.js", "AngularJS", "Python", "Objective-C", "Nginx", "Postfix", "Amavis", "ClamAV"],
+    tools: ["React.js", "Python", "Bash", "PostgreSQL", "Nginx", "Postfix", "Dovecot", "Amavis", "ClamAV", "HAProxy"],
     art: "email",
   },
   {
@@ -113,10 +114,12 @@ export const experience = [
     period: "February 2026 to now",
     summary: "I work on the company's email, collaboration and cryptocurrency exchange products.",
     points: [
-      "Build backend services and real-time systems with Node.js, PostgreSQL, Redis and RabbitMQ",
-      "Design microservices and run production on Debian servers, with HAProxy load balancing and PostgreSQL clustering",
-      "Added voice and video calls with LiveKit",
-      "Customized the iRedMail and SOGo mail stack and built its React webmail interface",
+      "Build backend services and real-time systems with Node.js, Python, PostgreSQL, Redis and RabbitMQ",
+      "Designed and ran a main server with a backup that can take over, using PostgreSQL replication, GlusterFS and HAProxy, and practiced the switch",
+      "Made the platform harder to attack: a certificate-protected admin portal, sign-in CAPTCHA, location rules and automatic IP blocking",
+      "Built mail archiving, app passwords, the backend for Face ID sign-in, audit dashboards with security alerts, and daily email summaries written by AI",
+      "Made a repeatable deployment kit that installs everything, scans for leaked secrets and checks for unexpected changes",
+      "Built the React webmail interface, extended the mail servers, and added voice and video calls with LiveKit",
       "Built two iOS apps in Swift: one for the collaboration platform, one for the exchange",
     ],
   },
@@ -135,22 +138,33 @@ export const experience = [
 ];
 
 export const toolGroups = [
-  { title: "Languages", tools: ["JavaScript", "TypeScript", "Python", "C++", "Swift"] },
+  { title: "Languages", tools: ["JavaScript", "TypeScript", "Python", "Swift", "Bash", "SQL", "C++"] },
   {
     title: "Frontend",
     tools: ["React.js", "Next.js", "Redux", "Zustand", "TanStack Query", "Tailwind CSS"],
   },
   { title: "Backend", tools: ["Node.js", "Express.js", "REST APIs", "WebSockets", "JWT and OAuth"] },
-  { title: "Data and storage", tools: ["PostgreSQL", "MongoDB", "Redis", "MinIO"] },
+  { title: "Data and storage", tools: ["PostgreSQL", "MongoDB", "Redis", "Memcached", "MinIO", "GlusterFS"] },
   {
     title: "Infrastructure",
-    tools: ["Microservices", "RabbitMQ", "HAProxy", "Linux and Debian", "Docker", "Active Directory", "LiveKit"],
+    tools: ["Microservices", "RabbitMQ", "HAProxy", "Nginx", "Linux and Debian", "systemd", "Docker", "Active Directory", "LiveKit"],
+  },
+  { title: "Mail", tools: ["Postfix", "Dovecot", "Amavis", "ClamAV", "SMTP and IMAP", "DKIM, SPF and DMARC"] },
+  {
+    title: "Security",
+    tools: ["S/MIME and PKI", "mTLS", "nftables", "Fail2ban", "Turnstile CAPTCHA", "Rate limiting", "Audit logging"],
   },
 ];
 
 /** Which of the tools above each piece of work used. */
 export const toolUsage = [
-  { label: "Email platform", tools: ["React.js", "Python", "Active Directory"] },
+  {
+    label: "Email platform",
+    tools: [
+      "React.js", "Python", "Bash", "PostgreSQL", "HAProxy", "Nginx", "Active Directory", "Postfix", "Dovecot",
+      "Amavis", "ClamAV", "SMTP and IMAP", "S/MIME and PKI", "Turnstile CAPTCHA", "Audit logging",
+    ],
+  },
   {
     label: "Collaboration platform",
     tools: [

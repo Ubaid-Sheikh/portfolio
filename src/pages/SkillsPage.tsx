@@ -4,11 +4,13 @@ import Contact from "@/components/Contact";
 
 const code = `const stack = {
   interface: ["React.js", "Next.js", "Tailwind CSS"],
-  services: ["Node.js", "Express.js"],
+  services: ["Node.js", "Express.js", "Python"],
   live: ["WebSockets", "LiveKit"],
   queue: ["RabbitMQ"],
   data: ["PostgreSQL", "MongoDB", "Redis"],
   servers: ["Debian", "Docker", "HAProxy"],
+  mail: ["Postfix", "Dovecot"],
+  security: ["mTLS", "nftables", "Fail2ban"],
 };`;
 
 const SkillsPage = () => (
