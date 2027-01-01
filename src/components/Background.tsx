@@ -11,7 +11,7 @@ const Background = () => (
       <p>{education.period}</p>
     </motion.div>
     <motion.div {...float(1)} className="grid gap-5">
-      <div className="rounded-[24px] border border-navy/15 bg-white p-7 sm:p-8">
+      <div className="rounded-[24px] border border-ink/15 bg-panel p-7 sm:p-8">
         <h3 className="display-sm">Certificates</h3>
         <ul className="mt-3 space-y-1.5">
           {certifications.map((certificate) => (
@@ -19,7 +19,7 @@ const Background = () => (
           ))}
         </ul>
       </div>
-      <div className="rounded-[24px] border border-navy/15 bg-white p-7 sm:p-8">
+      <div className="rounded-[24px] border border-ink/15 bg-panel p-7 sm:p-8">
         <h3 className="display-sm">Languages</h3>
         <p className="mt-3">{languages.join(", ")}</p>
       </div>

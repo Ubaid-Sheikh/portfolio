@@ -16,7 +16,7 @@ const sign = "h-6 w-6 shrink-0 transition-[color,transform] duration-300 group-h
 
 const Text = ({ label, value }: { label: string; value: string }) => (
   <span className="min-w-0">
-    <span className="block text-white/80 transition-colors duration-300 group-hover:text-slate">{label}</span>
+    <span className="block transition-colors duration-300 group-hover:text-navy/80">{label}</span>
     <span className="block text-lg font-semibold leading-snug [overflow-wrap:anywhere]">{value}</span>
   </span>
 );

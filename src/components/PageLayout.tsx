@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
 import Frame from "@/components/Frame";
 import DotGrid from "@/components/DotGrid";
-import OpenToWork from "@/components/OpenToWork";
+import TopBar from "@/components/TopBar";
 import Window from "@/components/Window";
 import Code from "@/components/Code";
 
@@ -20,7 +20,7 @@ const PageLayout = ({ title, intro, file, code, children }: PageLayoutProps) => 
     <main className="sheet">
       <header data-cursor="You" className="relative overflow-hidden border-b border-line">
         <DotGrid />
-        <OpenToWork />
+        <TopBar />
         <div className="shell relative grid min-h-[min(68svh,660px)] items-center gap-x-[clamp(40px,5vw,90px)] py-24 lg:grid-cols-[1.25fr_1fr]">
           <div>
             <h1 className="display-xl !text-[clamp(2.9rem,6.4vw,6.5rem)]">

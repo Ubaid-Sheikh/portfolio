@@ -4,7 +4,7 @@ import { ArrowDown, Send } from "lucide-react";
 import Arrow from "@/components/Arrow";
 import Code from "@/components/Code";
 import DotGrid from "@/components/DotGrid";
-import OpenToWork from "@/components/OpenToWork";
+import TopBar from "@/components/TopBar";
 import Frame from "@/components/Frame";
 import Window from "@/components/Window";
 import { glideTo } from "@/lib/scroll";
@@ -129,14 +129,14 @@ const Hero = ({ ready }: { ready: boolean }) => {
   return (
     <section ref={boardRef} data-cursor="You" className="relative overflow-hidden pb-28 lg:min-h-[max(100svh,720px)] lg:pb-0">
       <DotGrid />
-      <OpenToWork />
+      <TopBar />
       <div className="shell pointer-events-none relative z-10 flex flex-col justify-center pt-[clamp(80px,10vh,110px)] lg:min-h-[max(100svh,720px)] lg:pb-24 lg:pt-10">
         <h1 className="display-xl lg:!text-[min(8.2vw,9.25rem)]">
           <span ref={nameRef} className="-ml-[0.09em] inline-block">
             <Frame selected={selected}>{profile.name}</Frame>
           </span>
         </h1>
-        <p className="mt-5 font-display text-[clamp(1.35rem,2.3vw,2.25rem)] font-semibold leading-tight tracking-[-0.02em] text-teal lg:mt-7 lg:text-[min(2.1vw,2.25rem)]">
+        <p className="mt-5 font-display text-[clamp(1.35rem,2.3vw,2.25rem)] font-semibold leading-tight tracking-[-0.02em] text-teal-ink lg:mt-7 lg:text-[min(2.1vw,2.25rem)]">
           {profile.role} at {profile.company}
         </p>
         <p className="lead mt-4 !max-w-[41ch]">
@@ -181,7 +181,7 @@ const Hero = ({ ready }: { ready: boolean }) => {
               >
                 {reply}
               </p>
-              <div ref={inputRef} className="!mt-4 flex h-11 items-center justify-between rounded-[11px] border border-navy/25 pl-3.5 pr-1.5">
+              <div ref={inputRef} className="!mt-4 flex h-11 items-center justify-between rounded-[11px] border border-ink/25 pl-3.5 pr-1.5">
                 <span className={typed ? undefined : "text-slate"}>
                   {typed || "Write a message"}
                   {typed && <span className="caret" />}
@@ -198,7 +198,7 @@ const Hero = ({ ready }: { ready: boolean }) => {
       <motion.div
         aria-hidden="true"
         style={{ x, y, opacity: shown }}
-        className="pointer-events-none absolute left-0 top-0 z-30 text-teal"
+        className="pointer-events-none absolute left-0 top-0 z-30 text-teal-ink"
       >
         <motion.span style={{ scale: press }} className="block origin-top-left">
           <Arrow />

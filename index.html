@@ -16,6 +16,17 @@
   <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#FFFFFF" />
 
+  <!-- Applies a saved dark theme before the first paint, so the page never flashes white -->
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.className = "dark";
+        document.documentElement.style.colorScheme = "dark";
+        document.querySelector('meta[name="theme-color"]').content = "#0C1625";
+      }
+    } catch {}
+  </script>
+
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
 </head>

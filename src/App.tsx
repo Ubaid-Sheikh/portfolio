@@ -11,6 +11,7 @@ import ProjectsPage from "./pages/ProjectsPage";
 import ContactPage from "./pages/ContactPage";
 import NotFound from "./pages/NotFound";
 import { MotionConfig } from "framer-motion";
+import { ThemeProvider } from "next-themes";
 import ScrollManager from "./components/ScrollManager";
 import Cursor from "./components/Cursor";
 import Dock from "./components/Dock";
@@ -20,6 +21,7 @@ const queryClient = new QueryClient();
 const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
+      <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
       <MotionConfig reducedMotion="user">
       <TooltipProvider>
         <Toaster />
@@ -41,6 +43,7 @@ const App = () => {
         </BrowserRouter>
       </TooltipProvider>
       </MotionConfig>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 };

@@ -11,7 +11,7 @@ const Blank = ({ width }: { width: string }) => <span className="inline-block h-
 const Row = ({ name, children }: { name: string; children: ReactNode }) => (
   <div className="flex min-h-[54px] items-baseline gap-4 border-b border-line py-3.5">
     <span className="w-[62px] shrink-0 text-slate">{name}</span>
-    <span className="min-w-0 truncate font-semibold text-navy">{children}</span>
+    <span className="min-w-0 truncate font-semibold text-ink">{children}</span>
   </div>
 );
 
@@ -74,6 +74,8 @@ const Draft = ({ answers, step, status }: DraftProps) => {
     <div aria-hidden="true" className="relative">
       <p className="display-lg absolute inset-0 grid place-content-center text-center font-display !text-white">Sent. Talk to you soon.</p>
       <motion.div
+        // Above the text, which only shows once the draft has left
+        className="relative"
         initial={false}
         animate={sent ? { x: 120, y: -760, rotate: 10, scale: 0.72, opacity: 0 } : { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
         transition={
@@ -103,7 +105,7 @@ const Draft = ({ answers, step, status }: DraftProps) => {
                 )}
               </p>
             </div>
-            <div ref={cursorRef} className="absolute left-0 top-0 text-teal transition-transform duration-500 [transition-timing-function:var(--ease-out)]">
+            <div ref={cursorRef} className="absolute left-0 top-0 text-teal-ink transition-transform duration-500 [transition-timing-function:var(--ease-out)]">
               <Arrow />
               <span className="tag absolute left-[19px] top-[19px] max-w-[130px] truncate bg-teal">{answers.name.trim() || "You"}</span>
             </div>

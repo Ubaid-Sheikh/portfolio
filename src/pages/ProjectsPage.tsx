@@ -29,14 +29,14 @@ const ProjectsPage = () => (
                 <p className="lead mt-6">{project.summary}</p>
                 <ul className="mt-7">
                   {project.details.map((detail) => (
-                    <li key={detail} className="border-t border-teal/35 py-3.5">
+                    <li key={detail} className="border-t border-teal-ink/35 py-3.5">
                       {detail}
                     </li>
                   ))}
                 </ul>
                 <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tools used">
                   {project.tools.map((tool) => (
-                    <li key={tool} className="rounded-[9px] bg-line px-3 py-1.5 text-[15px] font-medium text-navy">
+                    <li key={tool} className="rounded-[9px] bg-line px-3 py-1.5 text-[15px] font-medium text-ink">
                       {tool}
                     </li>
                   ))}

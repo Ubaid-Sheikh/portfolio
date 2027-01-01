@@ -64,7 +64,7 @@ const Cursor = () => {
   if (!enabled) return null;
 
   return (
-    <div ref={ref} className="pointer text-navy opacity-0" aria-hidden="true">
+    <div ref={ref} className="pointer text-ink opacity-0" aria-hidden="true">
       <Arrow />
       <span
         ref={tagRef}

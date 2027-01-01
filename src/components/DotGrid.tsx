@@ -12,9 +12,14 @@ const DotGrid = () => {
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
 
-    const styles = getComputedStyle(document.documentElement);
-    const rest = `rgb(${styles.getPropertyValue("--navy")} / 0.17)`;
-    const lit = `rgb(${styles.getPropertyValue("--teal")})`;
+    let rest = "";
+    let lit = "";
+    const readColors = () => {
+      const styles = getComputedStyle(document.documentElement);
+      rest = `rgb(${styles.getPropertyValue("--ink")} / 0.17)`;
+      lit = `rgb(${styles.getPropertyValue("--teal-ink")})`;
+    };
+    readColors();
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const pointer = { x: 0, y: 0 };
     let force = 0;
@@ -88,6 +93,11 @@ const DotGrid = () => {
       draw();
     });
     resize.observe(canvas);
+    const theme = new MutationObserver(() => {
+      readColors();
+      draw();
+    });
+    theme.observe(document.documentElement, { attributeFilter: ["class"] });
     if (!still) {
       window.addEventListener("pointermove", move, { passive: true });
       document.documentElement.addEventListener("pointerleave", leave);
@@ -95,6 +105,7 @@ const DotGrid = () => {
     return () => {
       cancelAnimationFrame(frame);
       resize.disconnect();
+      theme.disconnect();
       window.removeEventListener("pointermove", move);
       document.documentElement.removeEventListener("pointerleave", leave);
     };

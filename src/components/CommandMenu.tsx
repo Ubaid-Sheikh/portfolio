@@ -1,11 +1,12 @@
 import { useNavigate } from "react-router-dom";
-import { ArrowUpRight, Copy, FileText, FolderGit2, Github, House, Instagram, Keyboard, Linkedin, Briefcase, Mail, UserRound } from "lucide-react";
+import { ArrowUpRight, Copy, FileText, FolderGit2, Github, House, Instagram, Keyboard, Linkedin, Briefcase, Mail, Moon, Sun, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { profile, projects } from "@/data/portfolio";
 import { copyEmail } from "@/lib/copyEmail";
+import { useThemeSwitch } from "@/lib/theme";
 
 interface CommandMenuProps {
   open: boolean;
@@ -31,6 +32,8 @@ const links = [
 
 const CommandMenu = ({ open, onOpenChange }: CommandMenuProps) => {
   const navigate = useNavigate();
+  const { dark, change } = useThemeSwitch();
+  const ThemeIcon = dark ? Sun : Moon;
   const run = (action: () => void) => () => {
     onOpenChange(false);
     action();
@@ -46,7 +49,7 @@ const CommandMenu = ({ open, onOpenChange }: CommandMenuProps) => {
         <CommandGroup heading="Pages">
           {pages.map(({ label, href, icon: Icon }) => (
             <CommandItem key={href} value={label} onSelect={run(() => navigate(href))}>
-              <Icon className="mr-3 text-teal" /> {label}
+              <Icon className="mr-3 text-teal-ink" /> {label}
             </CommandItem>
           ))}
         </CommandGroup>
@@ -65,14 +68,19 @@ const CommandMenu = ({ open, onOpenChange }: CommandMenuProps) => {
               else toast(profile.email);
             })}
           >
-            <Copy className="mr-3 text-teal" /> Copy my email
+            <Copy className="mr-3 text-teal-ink" /> Copy my email
           </CommandItem>
           {links.map(({ label, href, icon: Icon }) => (
             <CommandItem key={label} value={label} onSelect={run(() => window.open(href, "_blank", "noopener"))}>
-              <Icon className="mr-3 text-teal" /> {label}
+              <Icon className="mr-3 text-teal-ink" /> {label}
               <ArrowUpRight className="ml-auto text-slate" />
             </CommandItem>
           ))}
+        </CommandGroup>
+        <CommandGroup heading="Settings">
+          <CommandItem value="Theme dark light" onSelect={run(() => change())}>
+            <ThemeIcon className="mr-3 text-teal-ink" /> Use the {dark ? "light" : "dark"} theme
+          </CommandItem>
         </CommandGroup>
       </CommandList>
     </CommandDialog>

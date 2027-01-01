@@ -30,7 +30,7 @@ const Tools = () => {
         {used && `${selected} uses ${used.join(", ")}`}
       </p>
 
-      <dl className="mt-10 space-y-6 rounded-[28px] border border-navy/15 bg-line/60 p-5 sm:p-8 lg:space-y-4 lg:p-10">
+      <dl className="mt-10 space-y-6 rounded-[28px] border border-ink/15 bg-line/60 p-5 sm:p-8 lg:space-y-4 lg:p-10">
         {toolGroups.map((group, i) => (
           <motion.div key={group.title} {...float(i)} className="grid items-center gap-x-6 gap-y-2.5 lg:grid-cols-[150px_1fr]">
             <dt className="font-semibold text-slate">{group.title}</dt>

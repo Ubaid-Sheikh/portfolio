@@ -134,7 +134,7 @@ const ChatForm = ({ answers, step, status, onChange, onStep, onSend, onReset }: 
       >
         <div className="flex min-h-full flex-col justify-end gap-3 p-4 text-[17px] leading-snug sm:p-6">
           <div className="mb-auto pb-6">
-            <p className="display-sm font-display text-navy">This is the start of our chat</p>
+            <p className="display-sm font-display text-ink">This is the start of our chat</p>
             <p className="mt-1.5 max-w-[42ch] text-slate">The questions are automatic. Your answers go to my inbox as one email.</p>
           </div>
           {steps.slice(0, reached + 1).map(({ field: key, label: name, ask }, i) => {
@@ -152,7 +152,7 @@ const ChatForm = ({ answers, step, status, onChange, onStep, onSend, onReset }: 
                     onClick={() => change(i)}
                     aria-label={`${name}: ${answers[key]}. Change it`}
                     data-cursor={sending || sent ? undefined : "Change this"}
-                    className={cn(yours, "transition-[box-shadow] enabled:hover:ring-2 enabled:hover:ring-navy", step === i && changing && "ring-2 ring-navy ring-offset-2")}
+                    className={cn(yours, "transition-[box-shadow] enabled:hover:ring-2 enabled:hover:ring-ink", step === i && changing && "ring-2 ring-ink ring-offset-2 ring-offset-panel")}
                   >
                     {answers[key] || "…"}
                   </motion.button>
@@ -163,7 +163,7 @@ const ChatForm = ({ answers, step, status, onChange, onStep, onSend, onReset }: 
           {(sending || sent) && (
             <p className="-mt-1 flex items-center justify-end gap-1.5 text-[15px] text-slate">
               {sent ? "Sent" : "Sending"}
-              {sent && <Check size={16} className="text-teal" aria-hidden="true" />}
+              {sent && <Check size={16} className="text-teal-ink" aria-hidden="true" />}
             </p>
           )}
           {sent && (
@@ -172,7 +172,7 @@ const ChatForm = ({ answers, step, status, onChange, onStep, onSend, onReset }: 
             </Question>
           )}
           {status.type === "failed" && (
-            <motion.div {...arrive} className={cn(mine, "border border-error/40 !bg-white")}>
+            <motion.div {...arrive} className={cn(mine, "border border-error/40 !bg-panel")}>
               <p className="text-error">Your message was not sent. {status.reason}</p>
               <p className="mt-1.5">
                 Send the same text{" "}
@@ -215,7 +215,7 @@ const ChatForm = ({ answers, step, status, onChange, onStep, onSend, onReset }: 
               </div>
             )}
             <div className="mb-2 flex items-baseline justify-between gap-4">
-              <label htmlFor="answer" className="font-semibold text-navy">
+              <label htmlFor="answer" className="font-semibold text-ink">
                 {changing ? `Change ${label.toLowerCase()}` : label}
               </label>
               <span className="text-[15px] text-slate">

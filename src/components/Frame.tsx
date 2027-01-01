@@ -19,13 +19,13 @@ const Frame = ({ children, selected = true, className }: FrameProps) => {
       {children}
       <motion.span
         aria-hidden="true"
-        className="absolute inset-0 border-2 border-teal"
+        className="absolute inset-0 border-2 border-teal-ink"
         initial={still ? false : { clipPath: "inset(0% 100% 100% 0%)" }}
         animate={{ clipPath: selected ? "inset(-10% -10% -10% -10%)" : "inset(0% 100% 100% 0%)" }}
         transition={{ duration: still ? 0 : 0.6, ease: [0.65, 0, 0.35, 1], delay: 0.1 }}
       >
         {corners.map((corner) => (
-          <span key={corner} className={cn("absolute h-2.5 w-2.5 border-2 border-teal bg-white", corner)} />
+          <span key={corner} className={cn("absolute h-2.5 w-2.5 border-2 border-teal-ink bg-paper", corner)} />
         ))}
       </motion.span>
     </span>

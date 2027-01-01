@@ -15,7 +15,7 @@ const Window = ({ title, note, dark, className, children }: WindowProps) => (
   <div
     className={cn(
       "lifted overflow-hidden rounded-[18px] border text-left",
-      dark ? "border-navy bg-navy text-white" : "border-navy/15 bg-white",
+      dark ? "border-navy bg-navy text-white" : "border-ink/15 bg-panel",
       className,
     )}
   >
@@ -25,7 +25,7 @@ const Window = ({ title, note, dark, className, children }: WindowProps) => (
         dark ? "border-white/15" : "border-line",
       )}
     >
-      <span className={cn("font-semibold", !dark && "text-navy")}>{title}</span>
+      <span className={cn("font-semibold", !dark && "text-ink")}>{title}</span>
       {note}
     </div>
     {children}

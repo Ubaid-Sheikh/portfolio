@@ -8,13 +8,20 @@
 
 @layer base {
   :root {
-    /* Palette (see DESIGN.md) */
+    /* Palette (see DESIGN.md). Navy, teal and white blocks are the same in both themes. */
     --navy: 30 58 95;
     --teal: 15 118 110;
+    --white: 255 255 255;
+
+    /* These change with the theme */
+    --ink: 30 58 95;
+    --teal-ink: 15 118 110;
+    --paper: 255 255 255;
+    --panel: 255 255 255;
+    --shadow: 30 58 95;
     --charcoal: 31 41 55;
     --slate: 75 85 99;
     --line: 229 231 235;
-    --white: 255 255 255;
     --error: 180 35 24;
 
     /* shadcn/ui tokens, mapped onto the palette */
@@ -44,6 +51,38 @@
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
+  .dark {
+    --ink: 232 238 246;
+    --teal-ink: 94 205 192;
+    --paper: 12 22 37;
+    --panel: 20 34 54;
+    --shadow: 0 0 0;
+    --charcoal: 211 220 232;
+    --slate: 160 176 197;
+    --line: 39 56 80;
+    --error: 255 158 146;
+
+    --background: 216 51% 10%;
+    --foreground: 214 31% 87%;
+    --card: 215 46% 15%;
+    --card-foreground: 214 31% 87%;
+    --popover: 215 46% 15%;
+    --popover-foreground: 214 31% 87%;
+    --primary: 214 44% 94%;
+    --primary-foreground: 216 51% 10%;
+    --secondary: 215 34% 24%;
+    --secondary-foreground: 214 44% 94%;
+    --muted: 215 34% 24%;
+    --muted-foreground: 214 24% 70%;
+    --accent: 215 34% 24%;
+    --accent-foreground: 214 44% 94%;
+    --destructive: 7 100% 79%;
+    --destructive-foreground: 216 51% 10%;
+    --border: 215 34% 24%;
+    --input: 215 34% 24%;
+    --ring: 173 53% 59%;
+  }
+
   * {
     @apply border-border;
   }
@@ -61,14 +100,14 @@
   }
 
   body {
-    @apply bg-white text-charcoal font-sans antialiased;
+    @apply bg-paper text-charcoal font-sans antialiased;
     line-height: 1.6;
   }
 
   h1,
   h2,
   h3 {
-    @apply font-display text-navy;
+    @apply font-display text-ink;
   }
 
   h1,
@@ -84,7 +123,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid rgb(var(--teal));
+    outline: 2px solid rgb(var(--teal-ink));
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -182,15 +221,29 @@
     background: rgb(var(--teal));
   }
 
+  /* Navy would sink into a dark page */
+  .dark .btn-navy {
+    background: rgb(var(--ink));
+    color: rgb(var(--paper));
+  }
+
+  .dark .btn-navy:hover:not(:disabled) {
+    background: rgb(var(--teal-ink));
+  }
+
+  .dark .lifted {
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.2), 0 24px 48px -20px rgb(0 0 0 / 0.6);
+  }
+
   .btn-line {
-    border: 1px solid rgb(var(--navy) / 0.25);
-    background: rgb(var(--white));
-    color: rgb(var(--navy));
+    border: 1px solid rgb(var(--ink) / 0.25);
+    background: rgb(var(--panel));
+    color: rgb(var(--ink));
   }
 
   .btn-line:hover:not(:disabled) {
-    border-color: rgb(var(--teal));
-    color: rgb(var(--teal));
+    border-color: rgb(var(--teal-ink));
+    color: rgb(var(--teal-ink));
   }
 
   .btn-white {
@@ -203,7 +256,7 @@
   }
 
   .link {
-    color: rgb(var(--teal));
+    color: rgb(var(--teal-ink));
     font-weight: 600;
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
@@ -212,7 +265,7 @@
   }
 
   .link:hover {
-    color: rgb(var(--navy));
+    color: rgb(var(--ink));
     text-underline-offset: 0.42em;
   }
 
@@ -222,20 +275,20 @@
     min-height: 44px;
     padding: 0.5rem 1.05rem;
     border-radius: 12px;
-    border: 1px solid rgb(var(--navy) / 0.22);
-    background: rgb(var(--white));
+    border: 1px solid rgb(var(--ink) / 0.22);
+    background: rgb(var(--panel));
     font-weight: 550;
-    color: rgb(var(--navy));
+    color: rgb(var(--ink));
     transition: background-color 0.2s, color 0.2s, border-color 0.2s;
   }
 
   .chip:hover {
-    border-color: rgb(var(--teal));
-    color: rgb(var(--teal));
+    border-color: rgb(var(--teal-ink));
+    color: rgb(var(--teal-ink));
   }
 
   .chip:active {
-    background: rgb(var(--teal) / 0.12);
+    background: rgb(var(--teal-ink) / 0.12);
   }
 
   .chip:focus-visible {
@@ -254,21 +307,21 @@
     padding: 0.8rem 1rem;
     border-radius: 12px;
     border: 1px solid rgb(var(--slate) / 0.45);
-    background: rgb(var(--white));
+    background: rgb(var(--panel));
     color: rgb(var(--charcoal));
     font-size: 1.0625rem;
     transition: border-color 0.2s, box-shadow 0.2s;
   }
 
   .field:hover {
-    border-color: rgb(var(--navy));
+    border-color: rgb(var(--ink));
   }
 
   .field:focus-visible {
     outline: none;
-    border-color: rgb(var(--teal));
+    border-color: rgb(var(--teal-ink));
     border-radius: 12px;
-    box-shadow: 0 0 0 3px rgb(var(--teal) / 0.2);
+    box-shadow: 0 0 0 3px rgb(var(--teal-ink) / 0.2);
   }
 
   .field:disabled {
@@ -277,11 +330,11 @@
 
   /* Windows and cards float a little above the board */
   .lifted {
-    box-shadow: 0 2px 4px rgb(var(--navy) / 0.05), 0 24px 48px -20px rgb(var(--navy) / 0.28);
+    box-shadow: 0 2px 4px rgb(var(--shadow) / 0.05), 0 24px 48px -20px rgb(var(--shadow) / 0.28);
   }
 
   .dots {
-    background-image: radial-gradient(rgb(var(--navy) / 0.16) 1.2px, transparent 1.3px);
+    background-image: radial-gradient(rgb(var(--ink) / 0.16) 1.2px, transparent 1.3px);
     background-size: 26px 26px;
   }
 
@@ -303,7 +356,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--teal)), transparent 70%);
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--teal-ink)), transparent 70%);
     opacity: 0;
     transition: opacity 0.35s;
   }
@@ -320,7 +373,7 @@
     z-index: 10;
     overflow: clip;
     border-radius: 0 0 clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px);
-    background: rgb(var(--white));
+    background: rgb(var(--paper));
   }
 
   /* Hides a hairline of white that rounding can leave under a colored section */
@@ -367,10 +420,10 @@
     min-height: 62px;
     padding: 0.5rem 1.25rem;
     border-radius: 13px;
-    border: 1px solid rgb(var(--navy) / 0.2);
-    background: rgb(var(--white));
-    box-shadow: 0 5px 0 rgb(var(--navy) / 0.2);
-    color: rgb(var(--navy));
+    border: 1px solid rgb(var(--ink) / 0.2);
+    background: rgb(var(--panel));
+    box-shadow: 0 5px 0 rgb(var(--ink) / 0.2);
+    color: rgb(var(--ink));
     font-weight: 600;
     white-space: nowrap;
     transition: transform 0.14s, box-shadow 0.14s, background-color 0.25s, color 0.25s, border-color 0.25s, opacity 0.25s;
@@ -379,7 +432,7 @@
   .key:hover,
   .key[data-down="true"] {
     transform: translateY(4px);
-    box-shadow: 0 1px 0 rgb(var(--navy) / 0.2);
+    box-shadow: 0 1px 0 rgb(var(--ink) / 0.2);
   }
 
   .key[data-down="true"] {
@@ -430,7 +483,7 @@
   height: 44px;
   margin: -22px 0 0 -22px;
   border-radius: 50%;
-  border: 2px solid rgb(var(--teal));
+  border: 2px solid rgb(var(--teal-ink));
   pointer-events: none;
   animation: ripple 0.55s var(--ease-out) forwards;
 }
@@ -452,7 +505,14 @@
   height: 1.1em;
   margin-left: 1px;
   vertical-align: -0.2em;
-  background: rgb(var(--teal));
+  background: rgb(var(--teal-ink));
+}
+
+/* The new theme opens as a circle from the button (lib/theme.ts) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* Three dots while the contact chat "types" */

@@ -40,7 +40,7 @@ const Projects = () => (
             data-cursor="Open project"
             className={cn("spot group focus-visible:rounded-[24px]", spans[i])}
           >
-            <article className="relative flex h-full flex-col overflow-hidden rounded-[22.5px] bg-white">
+            <article className="relative flex h-full flex-col overflow-hidden rounded-[22.5px] bg-panel">
               <ProjectArt kind={project.art} className="h-[380px] sm:h-[460px] [&>*>*]:transition-transform [&>*>*]:duration-500 group-hover:[&>*>*]:-translate-y-2" />
               <div className="flex flex-1 flex-col p-6 sm:p-8">
                 <h3 className="display-md flex items-start justify-between gap-4">
@@ -48,7 +48,7 @@ const Projects = () => (
                   <ArrowUpRight
                     aria-hidden="true"
                     strokeWidth={1.75}
-                    className="mt-1 h-7 w-7 shrink-0 text-teal transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                    className="mt-1 h-7 w-7 shrink-0 text-teal-ink transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
                   />
                 </h3>
                 <p className="mt-2 text-slate">{project.context}</p>

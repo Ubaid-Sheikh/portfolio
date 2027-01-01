@@ -15,15 +15,28 @@
 
 Chosen by the owner. Stored as RGB triplets in `src/index.css`, used through Tailwind (`bg-navy`, `text-teal/50`).
 
+**The same in both themes**, for filled blocks with white text:
+
 | Token | Hex | Use |
 |---|---|---|
-| `--navy` | #1E3A5F | Name, headings, main button, code ground |
-| `--teal` | #0F766E | Job titles, links, divider lines, selection, chosen state |
-| `--charcoal` | #1F2937 | Body text |
-| `--slate` | #4B5563 | Dates, places, notes |
-| `--line` | #E5E7EB | Lines and quiet grounds |
-| `--white` | #FFFFFF | Page background |
-| `--error` | #B42318 | Form errors only |
+| `--navy` | #1E3A5F | Code ground, footer, chosen dock icon |
+| `--teal` | #0F766E | Open to Work, colored sections, sent messages |
+| `--white` | #FFFFFF | Text and buttons on navy and teal |
+
+**Change with the theme:**
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--ink` | #1E3A5F | #E8EEF6 | Name, headings, outlines |
+| `--teal-ink` | #0F766E | #5ECDC0 | Job titles, links, thin lines, selection |
+| `--charcoal` | #1F2937 | #D3DCE8 | Body text |
+| `--slate` | #4B5563 | #A0B0C5 | Dates, places, notes, icons |
+| `--line` | #E5E7EB | #273850 | Lines and quiet grounds |
+| `--paper` | #FFFFFF | #0C1625 | Page background |
+| `--panel` | #FFFFFF | #142236 | Windows, cards, fields, dock |
+| `--error` | #B42318 | #FF9E92 | Form errors only |
+
+So `text-ink` and `bg-navy`, never `text-navy`, unless the ground is white in both themes. The main button turns light in the dark theme. Light is the default, and a choice is remembered (`next-themes`, plus a small script in `index.html` that stops a white flash).
 
 Two light tints of blue and teal are allowed for code on navy, in `Code.tsx` only.
 
@@ -37,8 +50,8 @@ All self-hosted with Fontsource. Sizes are the classes `.display-xl`, `.display-
 
 ## 4. Component Stylings
 
-- **Dock** (`Dock.tsx`): the only navigation. A floating toolbar, down the left side from 1024px and along the bottom below that. The navy tile slides to the current page. Small thin icons only, no labels. The name slides out on hover or keyboard focus. WhatsApp and Instagram sit after a thin line, in teal. Search is hidden on phones.
-- **Open to Work** (`OpenToWork.tsx`): teal tag in the top right corner of every page. Links to Contact.
+- **Dock** (`Dock.tsx`): the only navigation. A floating toolbar, down the left side from 1024px and along the bottom below that. The navy tile slides to the current page. Small thin icons only, no labels. The name slides out on hover or keyboard focus.
+- **Top bar** (`TopBar.tsx`): top of every page. WhatsApp, Instagram, LinkedIn, GitHub and the theme button on the left, the teal Open to Work tag on the right. It is not a header: no background, no page links, and it scrolls away.
 - **Quick menu** (`CommandMenu.tsx`): Opened by the search icon, Ctrl K or Cmd K. Pages, projects, links, copy email.
 - **Buttons**: `.btn-navy` main, `.btn-line` second, `.btn-white` on dark. All have hover, press, focus and disabled states.
 - **Footer** (`Footer.tsx`): navy. The page (`.sheet`) lifts off it like a curtain on wide screens. Link columns, local time, and the name in giant letters that get heavier near the pointer (`BigName.tsx`).
@@ -68,6 +81,7 @@ Only things that float have a shadow: windows, illustrations and the dock (`.lif
 - **On scroll** (`components/motion/`): `Rise` lifts heading words, `float` brings in cards, `Unfold` opens the colored sections, pictures drift inside project cards. Only transform, opacity and clip-path move.
 - **Experience**: the line fills in while reading.
 - **Contact**: typing dots before each question, and the draft leaves the board once the message is really sent.
+- **Theme change**: the new theme opens as a circle from the button (`lib/theme.ts`).
 - **Intro**: a frame is drawn around the name, once per visit, about one second.
 - **Reduced motion**: normal scrolling and cursor, no intro, finished hero.
 
