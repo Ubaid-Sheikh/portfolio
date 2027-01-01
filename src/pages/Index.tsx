@@ -2,7 +2,6 @@ import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import Hero from "@/components/home/Hero";
 import Projects from "@/components/home/Projects";
-import System from "@/components/home/System";
 import Experience from "@/components/Experience";
 import Tools from "@/components/Tools";
 import Background from "@/components/Background";
@@ -22,9 +21,8 @@ const Index = () => {
       <main className="sheet">
         <Hero ready={ready} />
         <Projects />
-        <System />
 
-        <section className="section">
+        <section className="pb-[var(--section)]">
           <div className="shell">
             <div className="mb-16 flex flex-wrap items-end justify-between gap-x-12 gap-y-6 lg:mb-24">
               <Rise>Where I've worked</Rise>

@@ -8,7 +8,7 @@
 **Keywords**: modern, clear, live, precise
 **Tone**: plain and friendly. Simple English, short sentences.
 
-**Interaction tier**: L3 in the home hero and the system drawing, L1 everywhere else
+**Interaction tier**: L3 in the home hero, L1 everywhere else
 **Dependencies**: framer-motion, Lenis (smooth wheel), Canvas 2D for the dots. No WebGL.
 
 ## 2. Color Palette & Roles
@@ -61,16 +61,15 @@ Only things that float have a shadow: windows, illustrations and the dock (`.lif
 
 ## 7. Animation & Interaction
 
-- **Hero**: my cursor arrives once, answers a message, tidies a card and selects my name. Then it stops. Visitors can drag the windows.
+- **Hero**: my cursor arrives once, answers a message and selects my name. Then it stops, clear of the windows. Visitors can drag both windows.
 - **Dots**: swell around the pointer. Nothing runs while the pointer is still.
 - **Visitor's cursor**: sits exactly on the real pointer and names what it can do through `data-cursor`. Mouse only. Text fields keep the normal cursor.
-- **System drawing**: "Send a message" moves a dot through each part and explains it.
 - **Scrolling** (`lib/scroll.ts`): the wheel glides with Lenis. It shares one frame loop with framer-motion.
 - **On scroll** (`components/motion/`): `Rise` lifts heading words, `float` brings in cards, `Unfold` opens the colored sections, pictures drift inside project cards. Only transform, opacity and clip-path move.
 - **Experience**: the line fills in while reading.
 - **Contact**: typing dots before each question, and the draft leaves the board once the message is really sent.
 - **Intro**: a frame is drawn around the name, once per visit, about one second.
-- **Reduced motion**: normal scrolling and cursor, no intro, finished hero, the system drawing changes step without movement.
+- **Reduced motion**: normal scrolling and cursor, no intro, finished hero.
 
 ## 8. Do's and Don'ts
 
@@ -89,5 +88,4 @@ Only things that float have a shadow: windows, illustrations and the dock (`.lif
 
 - **1024px and up**: hero windows beside the text, code window in page headers.
 - **768px to 1023px**: hero windows below the text, one column.
-- **Below 768px**: the system drawing runs from top to bottom.
 - Touch targets are at least 40px wide and 44px high. Checked from 320px to 1920px.

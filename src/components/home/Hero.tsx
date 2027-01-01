@@ -8,7 +8,6 @@ import OpenToWork from "@/components/OpenToWork";
 import Frame from "@/components/Frame";
 import Window from "@/components/Window";
 import { glideTo } from "@/lib/scroll";
-import { candles } from "@/components/art/candles";
 import { profile } from "@/data/portfolio";
 
 const reply = "Shipping it now.";
@@ -24,8 +23,8 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const ease = [0.45, 0, 0.15, 1] as const;
 
 /**
- * A shared whiteboard. My cursor arrives once, answers a message, moves a card
- * and picks my name. Visitors with a mouse can drag every window.
+ * A shared whiteboard. My cursor arrives once, answers a message and picks my
+ * name. Visitors with a mouse can drag both windows.
  */
 const Hero = ({ ready }: { ready: boolean }) => {
   const still = useReducedMotion();
@@ -33,8 +32,6 @@ const Hero = ({ ready }: { ready: boolean }) => {
   const nameRef = useRef<HTMLSpanElement>(null);
   const inputRef = useRef<HTMLDivElement>(null);
   const sendRef = useRef<HTMLSpanElement>(null);
-  const priceRef = useRef<HTMLDivElement>(null);
-  const touched = useRef(false);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -42,10 +39,6 @@ const Hero = ({ ready }: { ready: boolean }) => {
   const press = useMotionValue(1);
 
   const [canDrag] = useState(() => window.matchMedia("(hover: hover) and (pointer: fine)").matches);
-  // The price card starts in the way, and my cursor tidies it up.
-  const messy = canDrag && !still;
-  const priceX = useMotionValue(messy ? -44 : 0);
-  const priceY = useMotionValue(messy ? 34 : 0);
   // On wide screens the windows leave a little faster than the text.
   const [drift] = useState(() => (!still && window.matchMedia("(min-width: 1024px)").matches ? -130 : 0));
   const { scrollYProgress } = useScroll({ target: boardRef, offset: ["start start", "end start"] });
@@ -104,19 +97,6 @@ const Hero = ({ ready }: { ready: boolean }) => {
       setSent(true);
       await wait(350);
 
-      if (messy && !touched.current && !stopped) {
-        await moveTo(pointOf(priceRef.current, 0.55, 0.1), 0.75);
-        if (stopped) return;
-        await click();
-        if (!touched.current) {
-          const [dx, dy] = [-priceX.get(), -priceY.get()];
-          await Promise.all([
-            moveTo([x.get() + dx, y.get() + dy], 0.7),
-            animate(priceX, 0, { duration: 0.7, ease }),
-            animate(priceY, 0, { duration: 0.7, ease }),
-          ]);
-        }
-      }
       if (stopped) return;
       await moveTo(pointOf(nameRef.current, 0.01, 0.06), 0.95);
       if (stopped) return;
@@ -135,7 +115,7 @@ const Hero = ({ ready }: { ready: boolean }) => {
     return () => {
       stopped = true;
     };
-  }, [ready, still, messy, x, y, shown, press, priceX, priceY]);
+  }, [ready, still, x, y, shown, press]);
 
   const drag = {
     drag: canDrag,
@@ -143,9 +123,6 @@ const Hero = ({ ready }: { ready: boolean }) => {
     dragElastic: 0.08,
     dragMomentum: false,
     whileDrag: { scale: 1.03, zIndex: 20 },
-    onPointerDown: () => {
-      touched.current = true;
-    },
     "data-cursor": "Drag me",
   };
 
@@ -187,15 +164,15 @@ const Hero = ({ ready }: { ready: boolean }) => {
       <motion.div
         aria-hidden="true"
         style={{ y: windowsY }}
-        className="relative mx-auto mt-14 h-[470px] w-[min(100%,520px)] select-none leading-normal lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-full lg:w-[48%] xl:w-[50%]"
+        className="relative mx-auto mt-14 h-[450px] w-[min(100%,520px)] select-none leading-normal lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-full lg:w-[48%] xl:w-[50%]"
       >
-        <motion.div {...drag} className="absolute right-[5%] top-[196px] w-[min(88%,470px)] lg:right-[9%] lg:top-[55%]">
+        <motion.div {...drag} className="absolute right-[5%] top-[248px] w-[min(88%,470px)] lg:right-[6%] lg:top-[54%]">
           <Window title="socket.ts" dark note={<span className="text-white/65">Node.js</span>}>
             <Code code={snippet} className="p-4 text-[clamp(9.3px,2.7vw,13px)]" />
           </Window>
         </motion.div>
 
-        <motion.div {...drag} className="absolute left-[5%] top-0 w-[min(80%,350px)] lg:left-[2%] lg:top-[19%] lg:w-[300px] xl:left-[9%] 2xl:left-[14%] 2xl:w-[350px]">
+        <motion.div {...drag} className="absolute left-[5%] top-0 w-[min(80%,350px)] lg:left-auto lg:right-[14%] lg:top-[17%] lg:w-[300px] xl:w-[350px] 2xl:w-[380px]">
           <Window title="# release" note={<span className="text-slate">3 online</span>}>
             <div className="space-y-2.5 p-4 text-[15px]">
               <p className="w-fit rounded-[12px] rounded-bl-[3px] bg-line px-3.5 py-2">All tests are green.</p>
@@ -214,29 +191,6 @@ const Hero = ({ ready }: { ready: boolean }) => {
                 </span>
               </div>
             </div>
-          </Window>
-        </motion.div>
-
-        <motion.div
-          {...drag}
-          ref={priceRef}
-          style={{ x: priceX, y: priceY }}
-          className="absolute right-[2%] top-[340px] w-[160px] lg:right-[5%] lg:top-[9%] lg:w-[160px] xl:w-[190px] 2xl:w-[216px]"
-        >
-          <Window title="BTC / USDT">
-            <svg viewBox="0 0 240 118" className="block w-full px-3 py-3">
-              {candles.map(([open, close, low, high], i) => {
-                const cx = 10 + i * 20;
-                const at = (value: number) => 116 - value * 1.1;
-                const up = close > open;
-                return (
-                  <g key={i} className={up ? "fill-teal stroke-teal" : "fill-navy/35 stroke-navy/35"}>
-                    <line x1={cx} x2={cx} y1={at(high)} y2={at(low)} strokeWidth="1.5" />
-                    <rect x={cx - 5} y={at(Math.max(open, close))} width="10" height={Math.abs(close - open) * 1.1} rx="1.5" stroke="none" />
-                  </g>
-                );
-              })}
-            </svg>
           </Window>
         </motion.div>
       </motion.div>

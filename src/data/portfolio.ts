@@ -172,16 +172,3 @@ export const education = {
 export const certifications = ["CCNAv7: Introduction to Networks", "Microsoft Office Specialist: Word 2016"];
 
 export const languages = ["English", "Urdu", "Punjabi"];
-
-/** What each part of the chat platform does when a message is sent. */
-export const systemParts = [
-  { id: "app", name: "Your app", text: "You press send in the browser or on the iPhone. The app keeps a live connection to the server." },
-  { id: "proxy", name: "HAProxy", text: "HAProxy picks a server that has room, so no single one carries all the traffic." },
-  { id: "node", name: "Node.js", text: "A small Node.js service checks who you are and handles the message. Several run side by side." },
-  { id: "db", name: "PostgreSQL", text: "The message is saved in a PostgreSQL cluster, so it's still there tomorrow." },
-  { id: "cache", name: "Redis", text: "Redis keeps the busy data close, so the next person gets it quickly." },
-  { id: "queue", name: "RabbitMQ", text: "Slower jobs, like push notifications, wait in RabbitMQ and run in the background." },
-  { id: "team", name: "Your team", text: "Everyone in the channel sees it right away, without refreshing." },
-] as const;
-
-export type SystemPart = (typeof systemParts)[number]["id"];
