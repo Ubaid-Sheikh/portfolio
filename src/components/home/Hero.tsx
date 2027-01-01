@@ -166,13 +166,13 @@ const Hero = ({ ready }: { ready: boolean }) => {
         style={{ y: windowsY }}
         className="relative mx-auto mt-14 h-[450px] w-[min(100%,520px)] select-none leading-normal lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-full lg:w-[48%] xl:w-[50%]"
       >
-        <motion.div {...drag} className="absolute right-[5%] top-[248px] w-[min(88%,470px)] lg:right-[6%] lg:top-[54%]">
+        <motion.div {...drag} className="absolute right-[5%] top-[248px] w-[min(88%,470px)] lg:right-[12%] lg:top-[60%] xl:right-[24%]">
           <Window title="socket.ts" dark note={<span className="text-white/65">Node.js</span>}>
             <Code code={snippet} className="p-4 text-[clamp(9.3px,2.7vw,13px)]" />
           </Window>
         </motion.div>
 
-        <motion.div {...drag} className="absolute left-[5%] top-0 w-[min(80%,350px)] lg:left-auto lg:right-[14%] lg:top-[17%] lg:w-[300px] xl:w-[350px] 2xl:w-[380px]">
+        <motion.div {...drag} className="absolute left-[5%] top-0 w-[min(80%,350px)] lg:left-auto lg:right-[14%] lg:top-[23%] lg:w-[300px] xl:w-[350px] 2xl:w-[380px]">
           <Window title="# release" note={<span className="text-slate">3 online</span>}>
             <div className="space-y-2.5 p-4 text-[15px]">
               <p className="w-fit rounded-[12px] rounded-bl-[3px] bg-line px-3.5 py-2">All tests are green.</p>
