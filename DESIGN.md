@@ -56,6 +56,7 @@ All self-hosted with Fontsource. Sizes are the classes `.display-xl`, `.display-
 - **Buttons**: `.btn-navy` main, `.btn-line` second, `.btn-white` on dark. All have hover, press, focus and disabled states.
 - **Footer** (`Footer.tsx`): navy. The page (`.sheet`) lifts off it like a curtain on wide screens. Link columns, local time, and the name in giant letters that get heavier near the pointer (`BigName.tsx`).
 - **Contact chat** (`components/contact/`): the form is a chat window that asks four questions, one at a time. An answer can be changed by clicking it. On wide screens the email I will get fills in beside it (`Draft.tsx`) and flies off when it is sent. Under it, one row with WhatsApp, Instagram, phone and email (`Channels.tsx`).
+- **Favicon** (`public/favicon.svg`): a terminal prompt on navy, lighter on dark browsers. `favicon.ico` and `apple-touch-icon.png` are copies for older browsers and phones.
 - **Frame** (`Frame.tsx`): selection box with four handles. One on each page, around the title.
 - **Window** (`Window.tsx`): app window for illustrations, light or dark.
 - **Project card** (`.spot`): the border lights up around the cursor.
