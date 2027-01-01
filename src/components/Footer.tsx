@@ -1,31 +1,33 @@
-import { motion } from "framer-motion";
+import { profile } from "@/data/portfolio";
 
-const Footer = () => {
-  return (
-    <footer className="py-8 border-t border-border">
-      <div className="container px-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-sm text-muted-foreground font-mono"
-          >
-            Designed and Developed by{" "}
-            <span className="text-primary">Ubaid Sheikh</span>
-          </motion.p>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-sm text-muted-foreground"
-          >
-            © {new Date().getFullYear()} All rights reserved.
-          </motion.p>
-        </div>
-      </div>
-    </footer>
-  );
-};
+const links = [
+  { label: "GitHub", href: profile.github },
+  { label: "LinkedIn", href: profile.linkedin },
+  { label: "Resume", href: profile.resume },
+];
+
+const Footer = () => (
+  <footer className="bg-ink py-8">
+    <div className="shell flex flex-wrap items-center justify-between gap-x-10 gap-y-3 text-sm text-mist">
+      <p>
+        © {new Date().getFullYear()} {profile.name}
+      </p>
+      <ul className="flex flex-wrap gap-x-7">
+        {links.map((link) => (
+          <li key={link.label}>
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underlined inline-flex min-h-[44px] items-center hover:text-frost"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </footer>
+);
 
 export default Footer;

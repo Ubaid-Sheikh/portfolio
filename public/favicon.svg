@@ -1,13 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" fill="#0a0a0a" rx="20"/>
-  <text 
-    x="50" 
-    y="72" 
-    font-family="'JetBrains Mono', monospace" 
-    font-size="60" 
-    font-weight="700" 
-    fill="#5eead4" 
-    text-anchor="middle"
-  >U</text>
-  <circle cx="85" cy="15" r="4" fill="#5eead4" opacity="0.8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#062A22"/>
+  <path d="M18 16v17a14 14 0 0 0 28 0v-5" fill="none" stroke="#5FE3B5" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="46" cy="16" r="6" fill="#FFB53E"/>
 </svg>

@@ -19,10 +19,18 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        sans: ['"Mona Sans Variable"', "system-ui", "sans-serif"],
       },
       colors: {
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        pine: "rgb(var(--pine) / <alpha-value>)",
+        jade: "rgb(var(--jade) / <alpha-value>)",
+        link: "rgb(var(--link) / <alpha-value>)",
+        signal: "rgb(var(--signal) / <alpha-value>)",
+        frost: "rgb(var(--frost) / <alpha-value>)",
+        mist: "rgb(var(--mist) / <alpha-value>)",
+        moss: "rgb(var(--moss) / <alpha-value>)",
+        error: "rgb(var(--error) / <alpha-value>)",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
