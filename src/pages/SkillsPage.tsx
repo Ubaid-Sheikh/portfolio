@@ -4,11 +4,11 @@ import Contact from "@/components/Contact";
 
 const SkillsPage = () => (
   <PageLayout
-    wide="Skills"
-    narrow="and where I used them"
+    title={["Skills, and where", "I used them"]}
     intro="I work across the whole stack: the interface, the services behind it, and the servers they run on."
+    engraving="orbit"
   >
-    <section className="section on-light bg-frost text-pine">
+    <section className="section ground-dial">
       <div className="shell">
         <Tools />
       </div>

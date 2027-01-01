@@ -1,110 +1,111 @@
 # DESIGN.md
 
-> One message, sent through a real system. The site shows how Ubaidullah's software works, instead of saying it does.
+> A fine watch, opened. Most of the work is where you don't see it, and it never stops.
 
-Reference: aerukart.com. Taken from it: dark immersive ground, large light sweeps, a 3D object that reacts to scroll, two-line headings with a contrast between the lines. Changed on purpose: palette, typeface, subject of the 3D scene, navigation, project layout, light mid-section, no grid lines, no side icons, no giant footer wordmark.
+Reference: aerukart.com. Taken from it: dark immersive ground, a 3D object that reacts to scroll, large light falling across the page. Changed on purpose: palette, typefaces, subject of the 3D scene, project layout, engraved patterns, light sections.
 
 ## 1. Visual Theme & Atmosphere
 
-**Style**: Link lights. Colours come from the two LEDs on a network port: green for "connected", amber for "data is moving".
-**Keywords**: connected, calm, deep, precise, warm signal, physical
-**Tone**: confident and plain, NOT hacker-terminal, NOT neon
-**Feel**: a quiet server room at night with one light blinking because someone just sent you a message.
+**Style**: watchmaking. A skeleton watch stands for the software: dial, hands, gears, escapement and springs are the interface, live updates, services, queue and data.
+**Keywords**: precise, quiet, engraved, polished, midnight
+**Tone**: confident and plain. Simple English, short sentences.
+**Second idea**: guilloché, the line engraving on watch dials and banknotes. It was invented to stop copying, which fits a cyber security degree.
 
-**Interaction tier**: L3 for the home journey, L1 everywhere else
-**Dependencies**: three.js (one scene, lazy loaded), framer-motion (existing), CSS
+**Interaction tier**: L3 for the home watch, L1 everywhere else
+**Dependencies**: three.js (one scene, lazy loaded), framer-motion (intro only), Canvas 2D, CSS
 
 ## 2. Color Palette & Roles
 
-Tokens are RGB triplets in `src/index.css`, exposed in Tailwind as `ink`, `pine`, `jade`, `link`, `signal`, `frost`, `mist`, `moss`.
+Tokens are RGB triplets in `src/index.css`, exposed in Tailwind under the same names.
 
 | Token | Hex | Role |
 |---|---|---|
-| `--ink` | #03130F | Deepest ground, text on amber |
-| `--pine` | #062A22 | Panels on dark, text on light |
-| `--jade` | #0F6B58 | Light sweeps, panel gradients |
-| `--link` | #5FE3B5 | "Connected": active state, links on dark |
-| `--signal` | #FFB53E | "Data moving": the message, primary action, focus |
-| `--frost` | #E3EFE8 | Light ground, text on dark |
-| `--mist` | #A3C2B6 | Secondary text on dark |
-| `--moss` | #3C5E54 | Secondary text on light |
+| `--midnight` | #0B1128 | Main ground, text on gold |
+| `--navy` | #141D42 | Raised ground, text on light |
+| `--sapphire` | #2E448C | Light on dark grounds, the watch dial |
+| `--gold` | #DEC090 | Actions, engraving, small labels on dark |
+| `--gilt` | #F6E6CA | Highlights on gold, hover |
+| `--bronze` | #7A5828 | Gold's stand-in on light grounds |
+| `--porcelain` | #EDEFF5 | Light ground, text on dark |
+| `--haze` | #AEB7D4 | Secondary text on dark |
+| `--steel` | #4A5478 | Secondary text on light |
+| `--ruby` | #E4687C | Watch jewels, blocked attacks, hang up |
 
-- No hex values in components. Only token classes, or `getComputedStyle` in the 3D scene.
-- Amber means a message or an action. Never decoration.
-- Secondary text keeps at least 4.5:1 contrast on its ground.
+- No hex values in components. The 3D scene reads the tokens; only metal and jewel finishes are set there.
+- Gold is a metal, used thin: lines, one button, small text. Never a large flat area.
+- Text keeps at least 4.5:1 contrast on its ground.
 
 ## 3. Typography Rules
 
-One family, self-hosted: **Mona Sans Variable** (`@fontsource-variable/mona-sans/wdth.css`), fallback `system-ui, sans-serif`. Its width axis (75 to 125) is the voice: the first line of a heading is wide, the second is narrow, like a signal spreading and being compressed.
+Both self-hosted through Fontsource.
 
-| Role | Size | Weight | Width | Line height |
-|---|---|---|---|---|
-| Hero H1 | clamp(2.6rem, 6.6vw, 6.25rem) | 750 / 500 | 120 / 78 | 0.98 |
-| Section H2 | clamp(2.1rem, 4.6vw, 4.25rem) | 700 / 500 | 118 / 78 | 1.02 |
-| H3 | clamp(1.5rem, 2.4vw, 2.25rem) | 650 | 105 | 1.15 |
-| Lead | clamp(1.06rem, 1.3vw, 1.25rem) | 400 | 100 | 1.6 |
-| Body | 1rem | 400 | 100 | 1.65 |
-| Small | 0.875rem | 500 | 100 | 1.5 |
+- **Italiana** for display: thin and flared like lettering on a dial. One weight, so a hairline `-webkit-text-stroke` keeps it firm at smaller sizes. Never below 1.45rem.
+- **Hanken Grotesk Variable** for everything else.
 
-- Sentence case everywhere. No all-caps labels, no letter-spaced eyebrows.
+| Role | Class | Size | Line height |
+|---|---|---|---|
+| Page title | `.display-xl` | clamp(3rem, 7.5vw, 7.75rem) | 0.98 |
+| Section title | `.display-lg` | clamp(2.5rem, 5.4vw, 5.5rem) | 1.03 |
+| Item title | `.display-md` | clamp(2rem, 3.2vw, 3.1rem) | 1.1 |
+| Small title | `.display-sm` | clamp(1.6rem, 2vw, 2rem) | 1.18 |
+| Lead | `.lead` | clamp(1.0625rem, 1.25vw, 1.25rem) | 1.65 |
+| Body | | 1rem | 1.65 |
+
+- Sentence case everywhere. No all-caps labels, no single accented word in a title.
 - No gradient text, no text shadow.
-- Lines stay under 70 characters.
-- Never use: Inter, JetBrains Mono, any serif italic (that is the reference's signature).
 
 ## 4. Component Stylings
 
-See `.btn`, `.btn-signal`, `.btn-quiet`, `.underlined`, `.chip`, `.field`, `.panel` in `src/index.css`. Each defines default, hover, active, focus-visible and disabled.
+`.btn`, `.btn-gold`, `.btn-quiet`, `.btn-navy`, `.underlined`, `.chip` and `.field` in `src/index.css` define default, hover, active, focus-visible and disabled.
 
-- Buttons: 10px radius, 48px minimum height.
-- Panels: 28px radius on desktop, 20px on mobile.
-- Focus: 3px amber outline on dark, pine outline on light, 3px offset.
+- Controls are pills, 44px tall or more. Plates have a 14px radius.
+- Form fields are a single line, like a form on good paper.
+- Focus: 2px gold on dark, sapphire on light.
 
 ## 5. Layout Principles
 
-- Container 1320px, gutter `clamp(20px, 4vw, 56px)`.
-- Section padding `clamp(88px, 12vw, 176px)`.
-- Everything is left aligned. The journey keeps text left and the scene right; on phones the scene sits above the text.
-- Ground changes once: dark (hero, journey, work), light (experience, tools, about), dark (contact).
+- Container 1400px, gutter `clamp(20px, 4.4vw, 72px)`, section padding `clamp(96px, 13vw, 200px)`.
+- Left aligned. On wide screens the watch is on the right, on narrow screens above the text.
+- Work: the list of names stays in place while the projects scroll past.
+- Grounds: midnight, porcelain, navy, porcelain, midnight.
 
 ## 6. Depth & Elevation
 
-Depth comes from light, not from shadows. Panels are lit by a radial jade sweep. Only stacked project panels cast a shadow, because they really overlap.
+Depth comes from light on metal and from real shadows between the watch parts. Flat surfaces have no shadow, except project windows and the education card, which lie on top of something.
 
 ## 7. Animation & Interaction
 
-- **Journey**: sticky canvas, camera position follows scroll through five stops. Text is normal page content, so it works without WebGL.
-- **Send a message**: the hero button launches one packet through the system and the status line names each stop.
-- **Heading width**: a heading's first line opens from narrow to wide once, when it enters the screen.
-- **Project stack**: panels stick and overlap with CSS `position: sticky`.
-- **Tool finder**: choosing a project lights up the tools it used.
-- **Loader**: the name opens from narrow to wide, under one second, once per visit.
-- **Reduced motion**: the camera stays on the overview, no ambient packets, no heading or loader animation, no sticky stack.
+- **Watch**: assembles once on arrival, opens on scroll, one part per screen, closes again. It shows the visitor's real local time. It leans toward the mouse.
+- **Engravings**: each draws itself once, when first seen. Every project has its own pattern.
+- **Page title**: lines rise once on load. Nothing else fades in on scroll.
+- **Tools dial**: choosing a project turns each ring to a tool it used.
+- **Intro**: a rosette engraves itself around the name, once per visit, 1.5 seconds. The 3D scene is built only after the drawing ends.
+- **Performance**: one WebGL scene, paused off screen, lowers its own quality on slow devices.
+- **Reduced motion**: no intro, no turning parts, no leaning, engravings appear at once, the watch jumps between stops.
 
 ## 8. Do's and Don'ts
 
 Do
 - Use only facts from the resume.
 - Say project art is an illustration, because the real products belong to clients.
-- Keep one WebGL scene, paused when off screen.
-- Keep text readable over the scene with a scrim.
-- Give every control hover, focus and active states.
+- Explain a watch part in words anyone knows.
+- Keep text on firm ground, never on top of the watch.
 
 Don't
 - ❌ Add statistics, ratings or skill levels that the resume does not support.
 - ❌ Call Ubaidullah an iOS developer. The two iOS apps are projects.
-- ❌ Use blue light sweeps, chrome logos or italic serif accents from the reference.
+- ❌ Put a brand name or logo on the watch.
+- ❌ Use Italiana for body text or buttons.
+- ❌ Fill large areas with gold.
 - ❌ Fade up every section on scroll.
-- ❌ Use amber for decoration.
-- ❌ Use monospace type for labels.
-- ❌ Add fake page loaders between routes.
-- ❌ Animate blur, or put backdrop blur on large areas.
+- ❌ Add a second WebGL scene.
 
 ## 9. Responsive Behavior
 
 | Name | Width | Changes |
 |---|---|---|
-| Desktop | ≥ 1024px | Scene right of text, sticky project stack |
-| Tablet | 640 to 1023px | Scene above text, panels in normal flow |
-| Phone | < 640px | Single column, menu in a sheet, pixel ratio capped |
+| Desktop | ≥ 1024px | Watch right of text, project list stays in place, tools dial shown |
+| Tablet | 640 to 1023px | Watch above text, single column |
+| Phone | < 640px | Menu in a sheet, tools as a list, smaller copy on short screens |
 
 Touch targets are at least 44px. Nothing scrolls sideways at 320px.

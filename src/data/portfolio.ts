@@ -170,31 +170,26 @@ export const certifications = ["CCNAv7: Introduction to Networks", "Microsoft Of
 
 export const languages = ["English", "Urdu", "Punjabi"];
 
-/** The stops a message makes in the home page journey. */
-export const journeySteps = [
+/** The parts of the watch on the home page, in the order they come out. */
+export const movementSteps = [
   {
-    wide: "Someone",
-    narrow: "presses send.",
-    body: "This is how the chat platform I work on moves a message. It starts in the web app or the iPhone app, over a live connection to the server.",
+    lines: ["The dial is", "the interface"],
+    body: "It's the only part people see, so it has to be clear at a glance. I build it with React and Next.js.",
   },
   {
-    wide: "HAProxy",
-    narrow: "picks a server.",
-    body: "Traffic is shared across several Node.js services running on Debian machines, so no single one has to carry it all.",
+    lines: ["The hands are", "the live updates"],
+    body: "Nobody refreshes a watch. Messages, prices and calls move on their own, over WebSockets and LiveKit.",
   },
   {
-    wide: "RabbitMQ",
-    narrow: "keeps the line moving.",
-    body: "Work that can happen in the background waits its turn in a queue. The chat stays fast while it gets done.",
+    lines: ["The gears are", "the services"],
+    body: "Small Node.js services with one job each, turning together. HAProxy shares the load between them.",
   },
   {
-    wide: "PostgreSQL",
-    narrow: "remembers it.",
-    body: "A database cluster stores the message. Redis keeps the busy data close by, so the next person gets it quickly.",
+    lines: ["The escapement", "is the queue"],
+    body: "This part lets the power through one beat at a time. RabbitMQ does the same with work, so a busy moment doesn't flood the system.",
   },
   {
-    wide: "Everyone",
-    narrow: "sees it.",
-    body: "It reaches every screen in the channel. If typing isn't enough, LiveKit turns the chat into a voice or video call.",
+    lines: ["The springs", "hold the data"],
+    body: "PostgreSQL is the large one. Redis is the small one beside it, for data that has to be reached quickly.",
   },
 ];

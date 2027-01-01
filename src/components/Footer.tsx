@@ -7,19 +7,19 @@ const links = [
 ];
 
 const Footer = () => (
-  <footer className="bg-ink py-8">
-    <div className="shell flex flex-wrap items-center justify-between gap-x-10 gap-y-3 text-sm text-mist">
+  <footer className="border-t border-gold/25 bg-midnight py-9">
+    <div className="shell flex flex-wrap items-center justify-between gap-x-10 gap-y-3 text-haze">
       <p>
-        © {new Date().getFullYear()} {profile.name}
+        © {new Date().getFullYear()} {profile.name}, {profile.location}
       </p>
-      <ul className="flex flex-wrap gap-x-7">
+      <ul className="flex flex-wrap gap-x-8">
         {links.map((link) => (
           <li key={link.label}>
             <a
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="underlined inline-flex min-h-[44px] items-center hover:text-frost"
+              className="underlined inline-flex min-h-[44px] items-center hover:text-gold"
             >
               {link.label}
             </a>

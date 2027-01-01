@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { profile } from "@/data/portfolio";
+import Engraving from "@/components/Engraving";
 
 const SEEN_KEY = "intro-seen";
 
@@ -12,34 +13,57 @@ const shouldShow = () => {
   }
 };
 
-/** Short intro, shown once per visit. */
-const PageLoader = () => {
+interface PageLoaderProps {
+  /** The engraving is finished, so heavy work no longer disturbs it. */
+  onDrawn: () => void;
+  onDone: () => void;
+}
+
+/** Short intro, shown once per visit: a dial engraves itself around the name. */
+const PageLoader = ({ onDrawn, onDone }: PageLoaderProps) => {
   const [visible, setVisible] = useState(shouldShow);
 
   useEffect(() => {
-    if (!visible) return;
+    if (!visible) {
+      onDrawn();
+      onDone();
+      return;
+    }
+    const drawn = setTimeout(onDrawn, 1250);
     const timer = setTimeout(() => {
       sessionStorage.setItem(SEEN_KEY, "true");
       setVisible(false);
-    }, 900);
-    return () => clearTimeout(timer);
-  }, [visible]);
+    }, 1500);
+    return () => {
+      clearTimeout(drawn);
+      clearTimeout(timer);
+    };
+  }, [visible, onDrawn, onDone]);
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
-          exit={{ y: "-100%" }}
-          transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[100] flex items-center bg-pine"
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.6, ease: "easeInOut" }}
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-midnight"
           aria-hidden="true"
         >
-          <div className="shell">
-            <p className="loader-name whitespace-nowrap text-[clamp(2.5rem,11vw,10rem)] font-bold leading-none tracking-tight">
+          <motion.div
+            exit={{ scale: 1.35 }}
+            transition={{ duration: 0.6, ease: [0.5, 0, 0.9, 0.5] }}
+            className="relative flex aspect-square w-[min(88vw,76svh)] items-center justify-center"
+          >
+            <Engraving pattern="rosette" duration={1.25} className="absolute inset-0 h-full w-full" />
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.7, delay: 0.25 }}
+              className="display-md relative"
+            >
               {profile.name}
-            </p>
-            <span className="loader-line mt-6 block h-1 w-full rounded-full bg-signal" />
-          </div>
+            </motion.p>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

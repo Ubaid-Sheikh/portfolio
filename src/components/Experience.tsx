@@ -3,17 +3,22 @@ import { experience } from "@/data/portfolio";
 const Experience = () => (
   <div>
     {experience.map((job) => (
-      <article key={job.company} className="grid gap-x-16 gap-y-6 border-t border-pine/25 py-12 lg:grid-cols-[1fr_1.4fr]">
+      <article
+        key={job.company}
+        className="grid gap-x-[clamp(40px,7vw,130px)] gap-y-8 border-t border-bronze/45 py-14 lg:grid-cols-[1fr_1.25fr] lg:py-20"
+      >
         <div>
-          <h3 className="title">{job.company}</h3>
-          <p className="mt-2 font-semibold">{job.role}</p>
-          <p className="text-moss">{job.period}</p>
+          <h3 className="display-lg">{job.company}</h3>
+          <p className="mt-5 text-lg font-semibold">{job.role}</p>
+          <p className="text-steel">{job.period}</p>
         </div>
         <div>
-          <p className="lead font-medium">{job.summary}</p>
-          <ul className="mt-5 max-w-[66ch] list-disc space-y-2.5 pl-5 text-moss marker:text-jade">
+          <p className="display-sm">{job.summary}</p>
+          <ul className="mt-8 max-w-[64ch]">
             {job.points.map((point) => (
-              <li key={point}>{point}</li>
+              <li key={point} className="border-t border-navy/15 py-3.5 text-steel">
+                {point}
+              </li>
             ))}
           </ul>
         </div>

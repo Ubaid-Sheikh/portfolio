@@ -1,23 +1,29 @@
 import type { ReactNode } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import Heading from "@/components/Heading";
+import Title from "@/components/Title";
+import Engraving, { type Pattern } from "@/components/Engraving";
 
 interface PageLayoutProps {
-  wide: string;
-  narrow: string;
+  title: string[];
   intro: string;
+  engraving: Pattern;
   children: ReactNode;
 }
 
-const PageLayout = ({ wide, narrow, intro, children }: PageLayoutProps) => (
+const PageLayout = ({ title, intro, engraving, children }: PageLayoutProps) => (
   <>
     <Navigation />
     <main>
-      <header className="sweep-page pb-16 pt-[calc(var(--nav-height)+clamp(64px,11vw,150px))] lg:pb-24">
-        <div className="shell">
-          <Heading as="h1" wide={wide} narrow={narrow} className="heading-hero" />
-          <p className="lead mt-7 text-frost">{intro}</p>
+      <header className="ground-page relative flex min-h-[min(74svh,760px)] items-end overflow-hidden">
+        <Engraving
+          pattern={engraving}
+          className="absolute -right-[34%] top-[2%] aspect-square w-[108%] opacity-55 sm:-right-[12%] sm:top-1/2 sm:w-[min(66vw,980px)] sm:-translate-y-1/2"
+        />
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-midnight to-transparent" />
+        <div className="shell relative pb-16 pt-[calc(var(--nav-height)+72px)] lg:pb-24">
+          <Title lines={title} />
+          <p className="lead mt-7">{intro}</p>
         </div>
       </header>
       {children}

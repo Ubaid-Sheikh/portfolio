@@ -5,14 +5,14 @@ import { profile } from "@/data/portfolio";
 
 const ExperiencePage = () => (
   <PageLayout
-    wide="Experience"
-    narrow="from intern to full stack"
+    title={["Experience"]}
     intro="I started as an intern on client projects. Now I build and run products used for email, chat and trading."
+    engraving="petals"
   >
-    <section className="section on-light bg-frost text-pine">
+    <section className="section on-light bg-porcelain text-navy">
       <div className="shell">
         <Experience />
-        <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn btn-pine mt-4">
+        <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn btn-navy">
           Open my resume
         </a>
       </div>

@@ -60,39 +60,39 @@ const ContactPage = () => {
 
   return (
     <PageLayout
-      wide="Write to me"
-      narrow="about work or an idea"
-      intro="A few lines about what you're building is enough to start."
+      title={["Write to me"]}
+      intro="Tell me about the work, or just the idea. A few lines are enough to start."
+      engraving="twin"
     >
-      <section className="sweep-contact pb-[var(--section)] pt-4">
-        <div className="shell grid gap-x-20 gap-y-14 lg:grid-cols-[1.5fr_1fr]">
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid gap-6 sm:grid-cols-2">
-              <label className="block font-medium">
-                <span className="mb-2 block">Your name</span>
+      <section className="section ground-contact">
+        <div className="shell grid gap-x-[clamp(40px,8vw,150px)] gap-y-16 lg:grid-cols-[1.6fr_1fr]">
+          <form onSubmit={handleSubmit} className="space-y-9">
+            <div className="grid gap-9 sm:grid-cols-2">
+              <label className="block">
+                <span className="block text-gold">Your name</span>
                 <input className="field" name="name" autoComplete="name" required value={form.name} onChange={handleChange} disabled={isSending} />
               </label>
-              <label className="block font-medium">
-                <span className="mb-2 block">Your email</span>
+              <label className="block">
+                <span className="block text-gold">Your email</span>
                 <input className="field" type="email" name="email" autoComplete="email" required value={form.email} onChange={handleChange} disabled={isSending} />
               </label>
             </div>
-            <label className="block font-medium">
-              <span className="mb-2 block">Subject</span>
+            <label className="block">
+              <span className="block text-gold">Subject</span>
               <input className="field" name="subject" required value={form.subject} onChange={handleChange} disabled={isSending} />
             </label>
-            <label className="block font-medium">
-              <span className="mb-2 block">Message</span>
+            <label className="block">
+              <span className="block text-gold">Message</span>
               <textarea className="field resize-y" name="message" rows={7} required value={form.message} onChange={handleChange} disabled={isSending} />
             </label>
 
-            <button type="submit" className="btn btn-signal" disabled={isSending}>
-              {isSending ? <Loader2 size={18} className="animate-spin" aria-hidden="true" /> : <Send size={18} aria-hidden="true" />}
+            <button type="submit" className="btn btn-gold" disabled={isSending}>
+              {isSending ? <Loader2 size={18} strokeWidth={1.75} className="animate-spin" aria-hidden="true" /> : <Send size={18} strokeWidth={1.75} aria-hidden="true" />}
               {isSending ? "Sending message" : "Send message"}
             </button>
 
             <div role="status" className="min-h-[3.3em] max-w-[60ch]">
-              {status.type === "sent" && <p className="font-medium text-link">Message sent. I'll reply to your email.</p>}
+              {status.type === "sent" && <p className="font-medium text-gold">Message sent. I'll reply to your email.</p>}
               {status.type === "failed" && (
                 <p>
                   <span className="text-error">Your message was not sent. {status.reason}</span>{" "}
@@ -107,23 +107,23 @@ const ContactPage = () => {
 
           <dl className="space-y-7">
             <div>
-              <dt className="text-mist">Email</dt>
+              <dt className="text-gold">Email</dt>
               <dd>
-                <a href={`mailto:${profile.email}`} className="underlined inline-flex min-h-[44px] items-center break-all text-lg font-medium hover:text-link">
+                <a href={`mailto:${profile.email}`} className="underlined inline-flex min-h-[44px] items-center break-all text-lg font-medium hover:text-gold">
                   {profile.email}
                 </a>
               </dd>
             </div>
             <div>
-              <dt className="text-mist">Phone</dt>
+              <dt className="text-gold">Phone</dt>
               <dd>
-                <a href={profile.phoneHref} className="underlined inline-flex min-h-[44px] items-center text-lg font-medium hover:text-link">
+                <a href={profile.phoneHref} className="underlined inline-flex min-h-[44px] items-center text-lg font-medium hover:text-gold">
                   {profile.phone}
                 </a>
               </dd>
             </div>
             <div>
-              <dt className="text-mist">Location</dt>
+              <dt className="text-gold">Location</dt>
               <dd className="mt-1 text-lg font-medium">{profile.location}</dd>
             </div>
           </dl>
