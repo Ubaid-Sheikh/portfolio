@@ -42,6 +42,7 @@ All self-hosted with Fontsource. Sizes are the classes `.display-xl`, `.display-
 - **Quick menu** (`CommandMenu.tsx`): Opened by the search icon, Ctrl K or Cmd K. Pages, projects, links, copy email.
 - **Buttons**: `.btn-navy` main, `.btn-line` second, `.btn-white` on dark. All have hover, press, focus and disabled states.
 - **Footer** (`Footer.tsx`): navy. The page (`.sheet`) lifts off it like a curtain on wide screens. Link columns, local time, and the name in giant letters that get heavier near the pointer (`BigName.tsx`).
+- **Contact chat** (`components/contact/`): the form is a chat window that asks four questions, one at a time. An answer can be changed by clicking it. On wide screens the email I will get fills in beside it (`Draft.tsx`) and flies off when it is sent. Under it, one row with WhatsApp, Instagram, phone and email (`Channels.tsx`).
 - **Frame** (`Frame.tsx`): selection box with four handles. One on each page, around the title.
 - **Window** (`Window.tsx`): app window for illustrations, light or dark.
 - **Project card** (`.spot`): the border lights up around the cursor.
@@ -67,6 +68,7 @@ Only things that float have a shadow: windows, illustrations and the dock (`.lif
 - **Scrolling** (`lib/scroll.ts`): the wheel glides with Lenis. It shares one frame loop with framer-motion.
 - **On scroll** (`components/motion/`): `Rise` lifts heading words, `float` brings in cards, `Unfold` opens the colored sections, pictures drift inside project cards. Only transform, opacity and clip-path move.
 - **Experience**: the line fills in while reading.
+- **Contact**: typing dots before each question, and the draft leaves the board once the message is really sent.
 - **Intro**: a frame is drawn around the name, once per visit, about one second.
 - **Reduced motion**: normal scrolling and cursor, no intro, finished hero, the system drawing changes step without movement.
 

@@ -455,6 +455,43 @@
   background: rgb(var(--teal));
 }
 
+/* Three dots while the contact chat "types" */
+.typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 1.375em;
+}
+
+.typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(var(--slate));
+  animation: typing 0.9s ease-in-out infinite;
+}
+
+.typing i:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.typing i:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    transform: none;
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,7 +1,8 @@
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUp, FileText, Github, Instagram, Linkedin } from "lucide-react";
 import BigName from "@/components/BigName";
+import LocalTime from "@/components/LocalTime";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { profile, projects } from "@/data/portfolio";
 import { glideTo } from "@/lib/scroll";
@@ -22,19 +23,6 @@ const links = [
   { label: "GitHub", href: profile.github, icon: Github },
   { label: "Resume", href: profile.resume, icon: FileText },
 ];
-
-const readTime = () =>
-  new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Karachi", hour: "numeric", minute: "2-digit" }).format(new Date());
-
-/** The time where I am, so visitors know when to expect a reply. */
-const LocalTime = () => {
-  const [time, setTime] = useState(readTime);
-  useEffect(() => {
-    const timer = setInterval(() => setTime(readTime()), 10_000);
-    return () => clearInterval(timer);
-  }, []);
-  return <span className="whitespace-nowrap tabular-nums">{time}</span>;
-};
 
 const Column = ({ title, className, children }: { title: string; className?: string; children: ReactNode }) => (
   <div className={className}>
