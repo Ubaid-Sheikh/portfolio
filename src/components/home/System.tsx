@@ -156,7 +156,7 @@ const System = () => {
 
         <div
           ref={boardRef}
-          className="relative mx-auto mt-12 w-full max-w-[420px] scroll-mb-28 md:max-w-none"
+          className="relative mx-auto mt-12 w-full max-w-[420px] scroll-mb-28 lg:scroll-mb-8 md:max-w-none"
           style={{ aspectRatio: `${width} / ${height}` }}
         >
           <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true" className="absolute inset-0 h-full w-full overflow-visible">

@@ -49,8 +49,15 @@
   }
 
   html {
+    /* Keeps targets clear of the dock while it sits at the bottom */
     scroll-padding-block: 32px 112px;
     -webkit-text-size-adjust: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-bottom: 32px;
+    }
   }
 
   body {
@@ -93,6 +100,13 @@
     max-width: calc(1360px + 2 * var(--gutter));
     margin-inline: auto;
     padding-inline: var(--gutter);
+  }
+
+  /* Room for the dock on the left */
+  @media (min-width: 1024px) {
+    .shell {
+      padding-left: max(var(--gutter), 120px);
+    }
   }
 
   .section {

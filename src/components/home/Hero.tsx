@@ -4,6 +4,7 @@ import { ArrowDown, Send } from "lucide-react";
 import Arrow from "@/components/Arrow";
 import Code from "@/components/Code";
 import DotGrid from "@/components/DotGrid";
+import OpenToWork from "@/components/OpenToWork";
 import Frame from "@/components/Frame";
 import Window from "@/components/Window";
 import { candles } from "@/components/art/candles";
@@ -143,13 +144,14 @@ const Hero = ({ ready }: { ready: boolean }) => {
   return (
     <section ref={boardRef} data-cursor="You" className="relative overflow-hidden pb-28 lg:min-h-[max(100svh,720px)] lg:pb-0">
       <DotGrid />
-      <div className="shell pointer-events-none relative z-10 flex flex-col justify-center pt-[clamp(56px,9vh,110px)] lg:min-h-[max(100svh,720px)] lg:pb-24 lg:pt-10">
-        <h1 className="display-xl">
+      <OpenToWork />
+      <div className="shell pointer-events-none relative z-10 flex flex-col justify-center pt-[clamp(80px,10vh,110px)] lg:min-h-[max(100svh,720px)] lg:pb-24 lg:pt-10">
+        <h1 className="display-xl lg:!text-[min(8.2vw,9.25rem)]">
           <span ref={nameRef} className="-ml-[0.09em] inline-block">
             <Frame selected={selected}>{profile.name}</Frame>
           </span>
         </h1>
-        <p className="mt-5 font-display text-[clamp(1.35rem,2.5vw,2.25rem)] font-semibold leading-tight tracking-[-0.02em] text-teal lg:mt-7">
+        <p className="mt-5 font-display text-[clamp(1.35rem,2.3vw,2.25rem)] font-semibold leading-tight tracking-[-0.02em] text-teal lg:mt-7 lg:text-[min(2.1vw,2.25rem)]">
           {profile.role} at {profile.company}
         </p>
         <p className="lead mt-4 !max-w-[41ch]">

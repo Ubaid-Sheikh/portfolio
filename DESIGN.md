@@ -37,7 +37,8 @@ All self-hosted with Fontsource. Sizes are the classes `.display-xl`, `.display-
 
 ## 4. Component Stylings
 
-- **Dock** (`Dock.tsx`): the only navigation. A floating toolbar at the bottom. The navy tile slides to the current page. Icons only on phones.
+- **Dock** (`Dock.tsx`): the only navigation. A floating toolbar, down the left side from 1024px and along the bottom below that. The navy tile slides to the current page. Icons only on phones.
+- **Open to Work** (`OpenToWork.tsx`): teal tag in the top right corner of every page. Links to Contact.
 - **Quick menu** (`CommandMenu.tsx`): Ctrl K or Cmd K. Pages, projects, links, copy email.
 - **Buttons**: `.btn-navy` main, `.btn-line` second, `.btn-white` on dark. All have hover, press, focus and disabled states.
 - **Frame** (`Frame.tsx`): selection box with four handles. One on each page, around the title.
@@ -50,7 +51,7 @@ All self-hosted with Fontsource. Sizes are the classes `.display-xl`, `.display-
 - `.shell`: 1360px wide with fluid gutters. `.section`: fluid space above and below.
 - Text is left aligned.
 - Projects sit in a 7/5 then 5/7 grid, so cards are never all the same.
-- The footer keeps room for the dock.
+- Content keeps clear of the dock: 120px on the left on wide screens, space under the footer on small ones.
 
 ## 6. Depth & Elevation
 

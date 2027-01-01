@@ -7,8 +7,8 @@ const links = [
 ];
 
 const Footer = () => (
-  // The extra space keeps the dock off the last line.
-  <footer className="bg-white pb-28 pt-9">
+  // The extra space keeps the dock off the last line on small screens.
+  <footer className="bg-white pb-28 pt-9 lg:pb-9">
     <div className="shell flex flex-wrap items-center justify-between gap-x-10 gap-y-3">
       <p className="text-slate">
         © {new Date().getFullYear()} {profile.name}, {profile.location}
