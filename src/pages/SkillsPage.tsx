@@ -13,12 +13,12 @@ const code = `const stack = {
 
 const SkillsPage = () => (
   <PageLayout
-    title={["Skills"]}
+    title="Skills"
     intro="I work across the whole stack: the interface, the services behind it, and the servers they run on."
     file="stack.ts"
     code={code}
   >
-    <section className="section ground-tools">
+    <section className="section">
       <div className="shell">
         <Tools />
       </div>

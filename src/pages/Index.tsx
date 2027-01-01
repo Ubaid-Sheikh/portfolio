@@ -1,7 +1,8 @@
+import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
-import Navigation from "@/components/Navigation";
-import Stack from "@/components/Stack";
-import Projects from "@/components/Projects";
+import Hero from "@/components/home/Hero";
+import Projects from "@/components/home/Projects";
+import System from "@/components/home/System";
 import Experience from "@/components/Experience";
 import Tools from "@/components/Tools";
 import Background from "@/components/Background";
@@ -11,19 +12,22 @@ import PageLoader from "@/components/PageLoader";
 import { profile } from "@/data/portfolio";
 
 const Index = () => {
+  const [ready, setReady] = useState(false);
+  const handleDone = useCallback(() => setReady(true), []);
+
   return (
     <>
-      <PageLoader />
-      <Navigation />
+      <PageLoader onDone={handleDone} />
       <main>
-        <Stack />
+        <Hero ready={ready} />
         <Projects />
+        <System />
 
-        <section className="section on-light bg-porcelain text-navy">
+        <section className="section">
           <div className="shell">
-            <div className="mb-16 flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
-              <h2 className="display-xl">Experience</h2>
-              <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn btn-navy">
+            <div className="mb-16 flex flex-wrap items-end justify-between gap-x-12 gap-y-6 lg:mb-24">
+              <h2 className="display-lg">Where I've worked</h2>
+              <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn btn-line">
                 Open my resume
               </a>
             </div>
@@ -31,26 +35,23 @@ const Index = () => {
           </div>
         </section>
 
-        <section className="section ground-tools">
+        <section className="pb-[var(--section)]">
           <div className="shell">
-            <h2 className="display-lg mb-12 lg:mb-16">
-              <span className="block">Every tool, </span>
-              <span className="block">and where I used it</span>
-            </h2>
+            <h2 className="display-lg mb-6">Tools I use</h2>
             <Tools />
           </div>
         </section>
 
-        <section className="section on-light bg-porcelain text-navy">
+        <section className="pb-[var(--section)]">
           <div className="shell">
-            <div className="mb-20 grid gap-x-[clamp(40px,7vw,130px)] gap-y-8 lg:grid-cols-[1.25fr_1fr]">
-              <h2 className="display-lg max-w-[13ch]">I learned how things break first</h2>
-              <div className="lg:pt-3">
+            <div className="mb-14 grid gap-x-16 gap-y-6 lg:grid-cols-[1.2fr_1fr]">
+              <h2 className="display-lg max-w-[14ch]">I studied how software gets attacked</h2>
+              <div className="lg:pt-2">
                 <p className="lead">
                   My degree is in cyber security, and my final year project caught attacks as they happened. I still ask the
                   same questions of everything I build: who can get in, what can go wrong, and how would we know?
                 </p>
-                <Link to="/about" className="underlined mt-5 inline-flex min-h-[44px] items-center font-semibold text-bronze">
+                <Link to="/about" className="link mt-4 inline-flex min-h-[44px] items-center">
                   More about me
                 </Link>
               </div>

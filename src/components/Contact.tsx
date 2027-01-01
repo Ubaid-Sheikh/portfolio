@@ -1,23 +1,39 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { Check, Copy } from "lucide-react";
 import { profile } from "@/data/portfolio";
-import Engraving from "@/components/Engraving";
+import { copyEmail } from "@/lib/copyEmail";
 
-const Contact = () => (
-  <section id="contact" className="ground-contact relative overflow-hidden">
-    <Engraving pattern="tide" className="absolute inset-0 h-full w-full opacity-30" duration={3} />
-    <div className="shell section relative">
-      <h2 className="display-xl max-w-[13ch]">Tell me what has to keep running</h2>
-      <p className="lead mt-8">A few lines about your project are enough to start. I'll reply by email.</p>
-      <div className="mt-10 flex flex-wrap items-center gap-x-9 gap-y-5">
-        <Link to="/contact" className="btn btn-gold">
-          Write to me
-        </Link>
-        <a href={`mailto:${profile.email}`} className="underlined inline-flex min-h-[44px] items-center break-all text-lg hover:text-gold">
-          {profile.email}
-        </a>
+const Contact = () => {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 2200);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  return (
+    <section id="contact" data-cursor="You" className="on-dark dots-light bg-teal text-white">
+      <div className="shell section">
+        <h2 className="display-xl max-w-[9ch] !text-white">Let's build it together</h2>
+        <p className="lead mt-8">Tell me what you're making and where you're stuck. I'll reply by email.</p>
+        <div className="mt-9 flex flex-wrap items-center gap-3">
+          <Link to="/contact" className="btn btn-white">
+            Write to me
+          </Link>
+          <button
+            type="button"
+            onClick={async () => setCopied(await copyEmail())}
+            className="btn border border-white/50 hover:border-white hover:bg-white/10"
+          >
+            {copied ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
+            <span role="status">{copied ? "Email copied" : profile.email}</span>
+          </button>
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default Contact;

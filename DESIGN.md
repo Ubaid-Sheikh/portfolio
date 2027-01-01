@@ -1,112 +1,87 @@
-# DESIGN.md
+# Design
 
-> Full stack, from button to database. The site shows the layers of a real app, and each one in turn.
-
-Reference: aerukart.com. Taken from it: dark immersive ground, a 3D object that reacts to scroll, large light falling across the page. Changed on purpose: palette, typefaces, subject of the 3D scene, project layout, light sections.
+> A live, shared whiteboard. I build software that people use together in real time, so the site behaves like it.
 
 ## 1. Visual Theme & Atmosphere
 
-**Style**: software, shown as software. App windows, code, events, a queue and a table, dressed in midnight blue and soft gold.
-**Keywords**: clear, precise, calm, polished
-**Tone**: confident and plain. Simple English, short sentences.
+**Style**: white board with dots, app windows, named cursors, selection frames.
+**Keywords**: modern, clear, live, precise
+**Tone**: plain and friendly. Simple English, short sentences.
 
-**Interaction tier**: L3 for the home stack, L1 everywhere else
-**Dependencies**: CSS 3D, framer-motion (intro only), Canvas 2D for line patterns. No WebGL.
+**Interaction tier**: L3 in the home hero and the system drawing, L1 everywhere else
+**Dependencies**: framer-motion, Canvas 2D for the dots. No WebGL.
 
 ## 2. Color Palette & Roles
 
-Tokens are RGB triplets in `src/index.css`, exposed in Tailwind under the same names.
+Chosen by the owner. Stored as RGB triplets in `src/index.css`, used through Tailwind (`bg-navy`, `text-teal/50`).
 
-| Token | Hex | Role |
+| Token | Hex | Use |
 |---|---|---|
-| `--midnight` | #0B1128 | Main ground, text on gold |
-| `--navy` | #141D42 | Raised ground, text on light |
-| `--sapphire` | #2E448C | Light on dark grounds, selected rows |
-| `--gold` | #DEC090 | Actions, fine lines, small labels on dark |
-| `--gilt` | #F6E6CA | Highlights on gold, hover |
-| `--bronze` | #7A5828 | Gold's stand-in on light grounds |
-| `--porcelain` | #EDEFF5 | Light ground, text on dark |
-| `--haze` | #AEB7D4 | Secondary text on dark |
-| `--steel` | #4A5478 | Secondary text on light |
-| `--ruby` | #E4687C | Blocked attacks, hang up |
-| `--sky` | #8EAAFF | Keywords in code |
+| `--navy` | #1E3A5F | Name, headings, main button, code ground |
+| `--teal` | #0F766E | Job titles, links, divider lines, selection, chosen state |
+| `--charcoal` | #1F2937 | Body text |
+| `--slate` | #4B5563 | Dates, places, notes |
+| `--line` | #E5E7EB | Lines and quiet grounds |
+| `--white` | #FFFFFF | Page background |
+| `--error` | #B42318 | Form errors only |
 
-- No hex values in components.
-- Gold is used thin: lines, one button, small text. Never a large flat area.
-- Text keeps at least 4.5:1 contrast on its ground.
+Two light tints of blue and teal are allowed for code on navy, in `Code.tsx` only.
 
 ## 3. Typography Rules
 
-All self-hosted through Fontsource.
+- **Funnel Display Variable** for the name and headings, 600 to 650, tight spacing.
+- **Funnel Sans Variable** for reading and controls.
+- **Geist Mono Variable** for code only.
 
-- **Italiana** for display: thin, flared and elegant. One weight, so a hairline `-webkit-text-stroke` keeps it firm at smaller sizes. Never below 1.45rem.
-- **Hanken Grotesk Variable** for reading and controls.
-- **Geist Mono Variable** for code and event names only.
-
-| Role | Class | Size | Line height |
-|---|---|---|---|
-| Page title | `.display-xl` | clamp(3rem, 7.5vw, 7.75rem) | 0.98 |
-| Section title | `.display-lg` | clamp(2.5rem, 5.4vw, 5.5rem) | 1.03 |
-| Item title | `.display-md` | clamp(2rem, 3.2vw, 3.1rem) | 1.1 |
-| Small title | `.display-sm` | clamp(1.6rem, 2vw, 2rem) | 1.18 |
-| Lead | `.lead` | clamp(1.0625rem, 1.25vw, 1.25rem) | 1.65 |
-| Body | | 1rem | 1.65 |
-
-- Sentence case everywhere. No all-caps labels, no single accented word in a title.
-- No gradient text, no text shadow.
+All self-hosted with Fontsource. Sizes are the classes `.display-xl`, `.display-lg`, `.display-md`, `.display-sm` and `.lead`. Body lines stay under 70 characters.
 
 ## 4. Component Stylings
 
-`.btn`, `.btn-gold`, `.btn-quiet`, `.btn-navy`, `.underlined`, `.chip` and `.field` in `src/index.css` define default, hover, active, focus-visible and disabled.
-
-- Controls are pills, 44px tall or more. Plates have a 14px radius.
-- Form fields are a single line, like a form on good paper.
-- Focus: 2px gold on dark, sapphire on light.
+- **Dock** (`Dock.tsx`): the only navigation. A floating toolbar at the bottom. The navy tile slides to the current page. Icons only on phones.
+- **Quick menu** (`CommandMenu.tsx`): Ctrl K or Cmd K. Pages, projects, links, copy email.
+- **Buttons**: `.btn-navy` main, `.btn-line` second, `.btn-white` on dark. All have hover, press, focus and disabled states.
+- **Frame** (`Frame.tsx`): selection box with four handles. One on each page, around the title.
+- **Window** (`Window.tsx`): app window for illustrations, light or dark.
+- **Project card** (`.spot`): the border lights up around the cursor.
+- **Key** (`.key`): a tool as a keyboard key. Pressed means used.
 
 ## 5. Layout Principles
 
-- Container 1400px, gutter `clamp(20px, 4.4vw, 72px)`, section padding `clamp(96px, 13vw, 200px)`.
-- Left aligned. On wide screens the stack is on the right, on narrow screens above the text.
-- Work: the list of names stays in place while the projects scroll past.
-- Grounds: midnight, porcelain, navy, porcelain, midnight.
+- `.shell`: 1360px wide with fluid gutters. `.section`: fluid space above and below.
+- Text is left aligned.
+- Projects sit in a 7/5 then 5/7 grid, so cards are never all the same.
+- The footer keeps room for the dock.
 
 ## 6. Depth & Elevation
 
-Windows really overlap, so they cast a shadow. Layers further back get darker. Other surfaces are flat, except the education card.
+Only things that float have a shadow: windows, illustrations and the dock (`.lifted`). Keys have a solid edge. Everything else is flat.
 
 ## 7. Animation & Interaction
 
-- **Home stack**: five windows, one for each layer of a full stack app. Scrolling lifts the front one away and brings the next forward. It leans toward the mouse. Nothing runs while nothing moves.
-- **Page headers**: the page in a few lines of real TypeScript, filled from `src/data/portfolio.ts`.
-- **Line patterns**: each draws itself once behind a project or the contact section.
-- **Page title**: lines rise once on load. Nothing else fades in on scroll.
-- **Tool finder**: choosing a project lights up the tools it used.
-- **Intro**: `<Ubaidullah />` is typed, once per visit, 1.25 seconds.
-- **Reduced motion**: no intro, no leaning, patterns appear at once, the stack jumps between layers.
+- **Hero**: my cursor arrives once, answers a message, tidies a card and selects my name. Then it stops. Visitors can drag the windows.
+- **Dots**: swell around the pointer. Nothing runs while the pointer is still.
+- **Visitor's cursor**: sits exactly on the real pointer and names what it can do through `data-cursor`. Mouse only. Text fields keep the normal cursor.
+- **System drawing**: "Send a message" moves a dot through each part and explains it.
+- **Experience**: the line fills in while reading.
+- **Intro**: a frame is drawn around the name, once per visit, about one second.
+- **Reduced motion**: normal cursor, no intro, finished hero, the system drawing changes step without movement.
 
 ## 8. Do's and Don'ts
 
-Do
-- Use only facts from the resume.
-- Say project art is an illustration, because the real products belong to clients.
-- Explain each layer in words anyone knows.
-- Keep text on firm ground, never on top of the windows.
-
-Don't
-- ❌ Add statistics, ratings or skill levels that the resume does not support.
-- ❌ Call Ubaidullah an iOS developer. The two iOS apps are projects.
-- ❌ Use objects that have nothing to do with software, such as watches or machines.
-- ❌ Use Italiana for body text, buttons or code.
-- ❌ Fill large areas with gold.
-- ❌ Fade up every section on scroll.
-- ❌ Show illustrated messages or data as if they were real.
+- Do show real software: windows, code, messages, systems.
+- Do explain every technical part in words anyone knows.
+- Do say that project pictures are illustrations.
+- Don't add a top header.
+- Don't add colors outside the palette.
+- Don't make the custom cursor lag behind the pointer.
+- Don't use objects that have nothing to do with software.
+- Don't fade in every section on scroll.
+- Don't use capitals for labels, or small labels above headings.
+- Don't show example data as if it were real.
 
 ## 9. Responsive Behavior
 
-| Name | Width | Changes |
-|---|---|---|
-| Desktop | ≥ 1024px | Stack right of text, project list stays in place, code window in page headers |
-| Tablet | 640 to 1023px | Stack above text, single column |
-| Phone | < 640px | Menu in a sheet, smaller copy on short screens |
-
-Touch targets are at least 44px. Nothing scrolls sideways at 320px.
+- **1024px and up**: hero windows beside the text, code window in page headers.
+- **768px to 1023px**: hero windows below the text, one column.
+- **Below 768px**: dock shows icons only, the system drawing runs from top to bottom.
+- Touch targets are at least 40px wide and 44px high. Checked from 320px to 1920px.

@@ -1,30 +1,25 @@
 import { certifications, education, languages } from "@/data/portfolio";
 
-/** Education on a card, with certificates and spoken languages beside it. */
+/** Education, certificates and spoken languages. */
 const Background = () => (
-  <div className="grid gap-x-[clamp(40px,7vw,130px)] gap-y-14 lg:grid-cols-[1.25fr_1fr] lg:items-center">
-    <div className="relative overflow-hidden rounded-[14px] bg-white p-3 shadow-[0_40px_80px_-40px_rgb(var(--navy)/0.45)]">
-      <div className="relative flex min-h-[220px] flex-col justify-end overflow-hidden rounded-[6px] border border-bronze/50 p-7 sm:min-h-[290px] sm:p-12">
-        <h3 className="display-md max-w-[12ch]">{education.degree}</h3>
-        <p className="mt-5 text-lg font-medium">{education.school}</p>
-        <p className="text-steel">{education.period}</p>
-      </div>
+  <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+    <div className="on-dark dots-light flex min-h-[300px] flex-col justify-end rounded-[24px] bg-teal p-7 text-white sm:p-10">
+      <h3 className="display-lg max-w-[11ch] !text-white">{education.degree}</h3>
+      <p className="mt-5 text-lg font-semibold">{education.school}</p>
+      <p>{education.period}</p>
     </div>
-
-    <div className="space-y-10">
-      <div>
+    <div className="grid gap-5">
+      <div className="rounded-[24px] border border-navy/15 bg-white p-7 sm:p-8">
         <h3 className="display-sm">Certificates</h3>
-        <ul className="mt-4">
+        <ul className="mt-3 space-y-1.5">
           {certifications.map((certificate) => (
-            <li key={certificate} className="border-t border-navy/15 py-3.5 text-steel">
-              {certificate}
-            </li>
+            <li key={certificate}>{certificate}</li>
           ))}
         </ul>
       </div>
-      <div>
+      <div className="rounded-[24px] border border-navy/15 bg-white p-7 sm:p-8">
         <h3 className="display-sm">Languages</h3>
-        <p className="mt-4 border-t border-navy/15 py-3.5 text-steel">{languages.join(", ")}</p>
+        <p className="mt-3">{languages.join(", ")}</p>
       </div>
     </div>
   </div>

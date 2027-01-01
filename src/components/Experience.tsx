@@ -1,30 +1,45 @@
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { experience } from "@/data/portfolio";
 
-const Experience = () => (
-  <div>
-    {experience.map((job) => (
-      <article
-        key={job.company}
-        className="grid gap-x-[clamp(40px,7vw,130px)] gap-y-8 border-t border-bronze/45 py-14 lg:grid-cols-[1fr_1.25fr] lg:py-20"
-      >
-        <div>
-          <h3 className="display-lg">{job.company}</h3>
-          <p className="mt-5 text-lg font-semibold">{job.role}</p>
-          <p className="text-steel">{job.period}</p>
-        </div>
-        <div>
-          <p className="display-sm">{job.summary}</p>
-          <ul className="mt-8 max-w-[64ch]">
-            {job.points.map((point) => (
-              <li key={point} className="border-t border-navy/15 py-3.5 text-steel">
-                {point}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </article>
-    ))}
-  </div>
-);
+/** Jobs along a line that fills in as you read down. */
+const Experience = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const still = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
+
+  return (
+    <div ref={ref} className="relative pl-8 sm:pl-12 lg:pl-0">
+      <span aria-hidden="true" className="absolute bottom-0 left-[5px] top-3 w-0.5 bg-line lg:left-[36%]" />
+      <motion.span
+        aria-hidden="true"
+        style={{ scaleY: still ? 1 : progress }}
+        className="absolute bottom-0 left-[5px] top-3 w-0.5 origin-top bg-teal lg:left-[36%]"
+      />
+      {experience.map((job) => (
+        <article key={job.company} className="relative grid gap-y-5 pb-20 last:pb-0 lg:grid-cols-[36%_1fr]">
+          <span
+            aria-hidden="true"
+            className="absolute -left-8 top-3 h-3 w-3 rounded-full bg-teal ring-4 ring-white sm:-left-12 lg:left-[36%] lg:-translate-x-[5px]"
+          />
+          <div className="lg:sticky lg:top-10 lg:self-start lg:pr-12">
+            <h3 className="display-md">{job.company}</h3>
+            <p className="mt-1.5 text-lg font-semibold text-teal">{job.role}</p>
+            <p className="text-slate">{job.period}</p>
+          </div>
+          <div className="lg:pl-16">
+            <p className="display-sm max-w-[44ch] text-navy">{job.summary}</p>
+            <ul className="mt-6 max-w-[66ch] list-disc space-y-3 pl-5 marker:text-teal">
+              {job.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+};
 
 export default Experience;

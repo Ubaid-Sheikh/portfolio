@@ -14,15 +14,15 @@ const code = `const ubaidullah = {
 
 const AboutPage = () => (
   <PageLayout
-    title={["I'm Ubaidullah"]}
+    title="I'm Ubaidullah"
     intro={`A full stack developer at ${profile.company}, living in ${profile.location}. I like the part of software most people never see: the part that keeps working.`}
     file="ubaidullah.ts"
     code={code}
   >
-    <section className="section on-light bg-porcelain text-navy">
+    <section className="section">
       <div className="shell">
         <div className="mb-[var(--section)] grid gap-x-[clamp(40px,7vw,130px)] gap-y-8 lg:grid-cols-[1.25fr_1fr]">
-          <h2 className="display-lg max-w-[15ch]">I build the whole path, from the button to the database</h2>
+          <h2 className="display-lg max-w-[13ch]">I build the whole path, from the button to the database</h2>
           <div className="lead space-y-5 lg:pt-3">
             <p>
               At {profile.company} I build backend services and real-time systems with Node.js, PostgreSQL, Redis and

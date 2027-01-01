@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
-import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import Title from "@/components/Title";
+import Frame from "@/components/Frame";
+import DotGrid from "@/components/DotGrid";
 import Window from "@/components/Window";
 import Code from "@/components/Code";
 
 interface PageLayoutProps {
-  title: string[];
+  title: string;
   intro: string;
   /** The page in a few lines of code, shown beside the title on wide screens. */
   file: string;
@@ -16,17 +16,19 @@ interface PageLayoutProps {
 
 const PageLayout = ({ title, intro, file, code, children }: PageLayoutProps) => (
   <>
-    <Navigation />
     <main>
-      <header className="ground-page relative flex min-h-[min(70svh,720px)] items-end overflow-hidden">
-        <div className="shell relative grid items-center gap-x-[clamp(40px,5vw,90px)] pb-16 pt-[calc(var(--nav-height)+64px)] lg:grid-cols-[1.1fr_1fr] lg:pb-24">
+      <header data-cursor="You" className="relative overflow-hidden border-b border-line">
+        <DotGrid />
+        <div className="shell relative grid min-h-[min(68svh,660px)] items-center gap-x-[clamp(40px,5vw,90px)] py-20 lg:grid-cols-[1.25fr_1fr]">
           <div>
-            <Title lines={title} className="display-xl" />
-            <p className="lead mt-7">{intro}</p>
+            <h1 className="display-xl !text-[clamp(2.9rem,7.4vw,7rem)]">
+              <Frame className="-ml-[0.09em]">{title}</Frame>
+            </h1>
+            <p className="lead mt-8">{intro}</p>
           </div>
-          <div aria-hidden="true" className="hidden [perspective:1600px] lg:block">
-            <Window title={file} note="TypeScript" className="[transform:rotateY(-14deg)_rotateX(4deg)]">
-              <Code code={code} className="p-6 text-[clamp(13px,1.1vw,16px)]" />
+          <div aria-hidden="true" className="hidden lg:block">
+            <Window title={file} dark note={<span className="text-white/65">TypeScript</span>} className="rotate-2">
+              <Code code={code} className="p-5 text-[clamp(12px,1vw,15px)]" />
             </Window>
           </div>
         </div>

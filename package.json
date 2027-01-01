@@ -12,9 +12,9 @@
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
+    "@fontsource-variable/funnel-display": "^6.0.1",
+    "@fontsource-variable/funnel-sans": "^6.0.1",
     "@fontsource-variable/geist-mono": "^6.0.2",
-    "@fontsource-variable/hanken-grotesk": "^6.0.2",
-    "@fontsource/italiana": "^6.0.0",
     "@hookform/resolvers": "^3.10.0",
     "@radix-ui/react-accordion": "^1.2.11",
     "@radix-ui/react-alert-dialog": "^1.1.14",

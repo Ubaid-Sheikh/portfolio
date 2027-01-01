@@ -7,20 +7,16 @@ const links = [
 ];
 
 const Footer = () => (
-  <footer className="border-t border-gold/25 bg-midnight py-9">
-    <div className="shell flex flex-wrap items-center justify-between gap-x-10 gap-y-3 text-haze">
-      <p>
+  // The extra space keeps the dock off the last line.
+  <footer className="bg-white pb-28 pt-9">
+    <div className="shell flex flex-wrap items-center justify-between gap-x-10 gap-y-3">
+      <p className="text-slate">
         © {new Date().getFullYear()} {profile.name}, {profile.location}
       </p>
       <ul className="flex flex-wrap gap-x-8">
         {links.map((link) => (
           <li key={link.label}>
-            <a
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underlined inline-flex min-h-[44px] items-center hover:text-gold"
-            >
+            <a href={link.href} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-[44px] items-center">
               {link.label}
             </a>
           </li>

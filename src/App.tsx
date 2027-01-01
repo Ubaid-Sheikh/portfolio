@@ -11,6 +11,8 @@ import ProjectsPage from "./pages/ProjectsPage";
 import ContactPage from "./pages/ContactPage";
 import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
+import Cursor from "./components/Cursor";
+import Dock from "./components/Dock";
 
 const queryClient = new QueryClient();
 
@@ -21,6 +23,7 @@ const App = () => {
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <Cursor />
           <ScrollToTop />
           <Routes>
             <Route path="/" element={<Index />} />
@@ -32,6 +35,7 @@ const App = () => {
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <Dock />
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>

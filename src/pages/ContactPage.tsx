@@ -16,6 +16,9 @@ const emptyForm = { name: "", email: "", subject: "", message: "" };
 
 type Status = { type: "idle" | "sending" | "sent" } | { type: "failed"; reason: string };
 
+/** Keeps the result clear of the dock. */
+const showMessage = (element: HTMLElement | null) => element?.scrollIntoView({ block: "nearest" });
+
 const ContactPage = () => {
   const [form, setForm] = useState(emptyForm);
   const [status, setStatus] = useState<Status>({ type: "idle" });
@@ -68,44 +71,44 @@ const ContactPage = () => {
 
   return (
     <PageLayout
-      title={["Write to me"]}
+      title="Write to me"
       intro="Tell me about the work, or just the idea. A few lines are enough to start."
       file="contact.ts"
       code={code}
     >
-      <section className="section ground-contact">
+      <section className="section">
         <div className="shell grid gap-x-[clamp(40px,8vw,150px)] gap-y-16 lg:grid-cols-[1.6fr_1fr]">
-          <form onSubmit={handleSubmit} className="space-y-9">
-            <div className="grid gap-9 sm:grid-cols-2">
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="grid gap-6 sm:grid-cols-2">
               <label className="block">
-                <span className="block text-gold">Your name</span>
+                <span className="mb-2 block font-semibold text-navy">Your name</span>
                 <input className="field" name="name" autoComplete="name" required value={form.name} onChange={handleChange} disabled={isSending} />
               </label>
               <label className="block">
-                <span className="block text-gold">Your email</span>
+                <span className="mb-2 block font-semibold text-navy">Your email</span>
                 <input className="field" type="email" name="email" autoComplete="email" required value={form.email} onChange={handleChange} disabled={isSending} />
               </label>
             </div>
             <label className="block">
-              <span className="block text-gold">Subject</span>
+              <span className="mb-2 block font-semibold text-navy">Subject</span>
               <input className="field" name="subject" required value={form.subject} onChange={handleChange} disabled={isSending} />
             </label>
             <label className="block">
-              <span className="block text-gold">Message</span>
+              <span className="mb-2 block font-semibold text-navy">Message</span>
               <textarea className="field resize-y" name="message" rows={7} required value={form.message} onChange={handleChange} disabled={isSending} />
             </label>
 
-            <button type="submit" className="btn btn-gold" disabled={isSending}>
+            <button type="submit" className="btn btn-navy" disabled={isSending}>
               {isSending ? <Loader2 size={18} strokeWidth={1.75} className="animate-spin" aria-hidden="true" /> : <Send size={18} strokeWidth={1.75} aria-hidden="true" />}
               {isSending ? "Sending message" : "Send message"}
             </button>
 
             <div role="status" className="min-h-[3.3em] max-w-[60ch]">
-              {status.type === "sent" && <p className="font-medium text-gold">Message sent. I'll reply to your email.</p>}
+              {status.type === "sent" && <p ref={showMessage} className="font-semibold text-teal">Message sent. I'll reply to your email.</p>}
               {status.type === "failed" && (
-                <p>
+                <p ref={showMessage}>
                   <span className="text-error">Your message was not sent. {status.reason}</span>{" "}
-                  <a href={mailto} className="underlined font-medium">
+                  <a href={mailto} className="link">
                     Send it from your own email app
                   </a>{" "}
                   instead. Your text is already filled in.
@@ -116,24 +119,24 @@ const ContactPage = () => {
 
           <dl className="space-y-7">
             <div>
-              <dt className="text-gold">Email</dt>
+              <dt className="text-slate">Email</dt>
               <dd>
-                <a href={`mailto:${profile.email}`} className="underlined inline-flex min-h-[44px] items-center break-all text-lg font-medium hover:text-gold">
+                <a href={`mailto:${profile.email}`} className="link inline-flex min-h-[44px] items-center break-all text-lg font-medium">
                   {profile.email}
                 </a>
               </dd>
             </div>
             <div>
-              <dt className="text-gold">Phone</dt>
+              <dt className="text-slate">Phone</dt>
               <dd>
-                <a href={profile.phoneHref} className="underlined inline-flex min-h-[44px] items-center text-lg font-medium hover:text-gold">
+                <a href={profile.phoneHref} className="link inline-flex min-h-[44px] items-center text-lg font-medium">
                   {profile.phone}
                 </a>
               </dd>
             </div>
             <div>
-              <dt className="text-gold">Location</dt>
-              <dd className="mt-1 text-lg font-medium">{profile.location}</dd>
+              <dt className="text-slate">Location</dt>
+              <dd className="mt-1 text-lg font-semibold text-navy">{profile.location}</dd>
             </div>
           </dl>
         </div>

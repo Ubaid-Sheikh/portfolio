@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { toolGroups, toolUsage } from "@/data/portfolio";
-import { cn } from "@/lib/utils";
 
+/** My tools as a keyboard. Choosing a project presses the keys it uses. */
 const Tools = () => {
   const [selected, setSelected] = useState<string | null>(null);
   const used = toolUsage.find((work) => work.label === selected)?.tools;
@@ -9,9 +9,9 @@ const Tools = () => {
   return (
     <div>
       <p id="tool-finder" className="text-lg">
-        Choose a project to see what it runs on.
+        Choose a project to see which tools it uses.
       </p>
-      <div role="group" aria-labelledby="tool-finder" className="mt-5 flex flex-wrap gap-2.5">
+      <div role="group" aria-labelledby="tool-finder" className="mt-4 flex flex-wrap gap-2.5">
         {toolUsage.map(({ label }) => (
           <button
             key={label}
@@ -28,19 +28,13 @@ const Tools = () => {
         {used && `${selected} uses ${used.join(", ")}`}
       </p>
 
-      <dl className="mt-14">
+      <dl className="mt-10 space-y-6 rounded-[28px] border border-navy/15 bg-line/60 p-5 sm:p-8 lg:space-y-4 lg:p-10">
         {toolGroups.map((group) => (
-          <div key={group.title} className="grid gap-x-16 gap-y-3 border-t border-gold/30 py-7 md:grid-cols-[1fr_3.4fr] lg:py-9">
-            <dt className="text-gold md:pt-2">{group.title}</dt>
-            <dd className="flex flex-wrap gap-x-9 gap-y-2">
+          <div key={group.title} className="grid items-center gap-x-6 gap-y-2.5 lg:grid-cols-[150px_1fr]">
+            <dt className="font-semibold text-slate">{group.title}</dt>
+            <dd className="flex flex-wrap gap-x-2.5 gap-y-3.5">
               {group.tools.map((tool) => (
-                <span
-                  key={tool}
-                  className={cn(
-                    "display-sm transition-[opacity,color] duration-500",
-                    used && (used.includes(tool) ? "text-gold" : "opacity-25"),
-                  )}
-                >
+                <span key={tool} className="key" data-down={used ? used.includes(tool) : undefined}>
                   {tool}
                 </span>
               ))}

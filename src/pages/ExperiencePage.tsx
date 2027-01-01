@@ -17,15 +17,15 @@ ${experience
 
 const ExperiencePage = () => (
   <PageLayout
-    title={["Experience"]}
+    title="Experience"
     intro="I started as an intern on client projects. Now I build and run products used for email, chat and trading."
     file="experience.ts"
     code={code}
   >
-    <section className="section on-light bg-porcelain text-navy">
+    <section className="section">
       <div className="shell">
         <Experience />
-        <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn btn-navy">
+        <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn btn-navy mt-14">
           Open my resume
         </a>
       </div>
