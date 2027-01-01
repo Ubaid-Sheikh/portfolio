@@ -117,7 +117,7 @@ const ContactPage = () => {
             </div>
           </form>
 
-          <dl className="space-y-7">
+          <dl className="space-y-5">
             <div>
               <dt className="text-slate">Email</dt>
               <dd>
@@ -131,6 +131,22 @@ const ContactPage = () => {
               <dd>
                 <a href={profile.phoneHref} className="link inline-flex min-h-[44px] items-center text-lg font-medium">
                   {profile.phone}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-slate">WhatsApp</dt>
+              <dd>
+                <a href={profile.whatsapp} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-[44px] items-center text-lg font-medium">
+                  Message me
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-slate">Instagram</dt>
+              <dd>
+                <a href={profile.instagram} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-[44px] items-center text-lg font-medium">
+                  {profile.instagramName}
                 </a>
               </dd>
             </div>

@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
-import { ArrowUpRight, Copy, FileText, FolderGit2, Github, House, Keyboard, Linkedin, Briefcase, Mail, UserRound } from "lucide-react";
+import { ArrowUpRight, Copy, FileText, FolderGit2, Github, House, Instagram, Keyboard, Linkedin, Briefcase, Mail, UserRound } from "lucide-react";
 import { toast } from "sonner";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { profile, projects } from "@/data/portfolio";
@@ -21,9 +22,11 @@ const pages = [
 ];
 
 const links = [
+  { label: "WhatsApp", href: profile.whatsapp, icon: WhatsAppIcon },
   { label: "Open my resume", href: profile.resume, icon: FileText },
   { label: "GitHub", href: profile.github, icon: Github },
   { label: "LinkedIn", href: profile.linkedin, icon: Linkedin },
+  { label: "Instagram", href: profile.instagram, icon: Instagram },
 ];
 
 const CommandMenu = ({ open, onOpenChange }: CommandMenuProps) => {

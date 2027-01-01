@@ -3,6 +3,8 @@ import { profile } from "@/data/portfolio";
 const links = [
   { label: "GitHub", href: profile.github },
   { label: "LinkedIn", href: profile.linkedin },
+  { label: "Instagram", href: profile.instagram },
+  { label: "WhatsApp", href: profile.whatsapp },
   { label: "Resume", href: profile.resume },
 ];
 

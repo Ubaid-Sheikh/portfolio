@@ -105,7 +105,7 @@
   /* Room for the dock on the left */
   @media (min-width: 1024px) {
     .shell {
-      padding-left: max(var(--gutter), 120px);
+      padding-left: max(var(--gutter), 104px);
     }
   }
 

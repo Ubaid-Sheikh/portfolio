@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Database, MonitorSmartphone, Send, Server, Shuffle, Layers, Users, Zap, type LucideIcon } from "lucide-react";
 import { systemParts, type SystemPart } from "@/data/portfolio";
+import Rise from "@/components/motion/Rise";
+import Unfold from "@/components/motion/Unfold";
+import { glideTo } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
 
 const icons: Record<SystemPart, LucideIcon> = {
@@ -102,9 +105,8 @@ const System = () => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setSending(true);
     setActive("app");
-    const behavior = still ? "auto" : "smooth";
-    if (wide) boardRef.current?.scrollIntoView({ block: "nearest", behavior });
-    else panelRef.current?.scrollIntoView({ block: "start", behavior });
+    if (wide) glideTo(boardRef.current!, "visible");
+    else glideTo(panelRef.current!, "start");
     await wait(still ? 1200 : 500);
     for (const { routes: ids, arrive } of journey) {
       if (id !== run.current) return;
@@ -135,11 +137,11 @@ const System = () => {
   const part = systemParts.find(({ id }) => id === active)!;
 
   return (
-    <section className="on-dark bg-navy text-white">
+    <Unfold openAt="start 45%" className="on-dark bg-navy text-white">
       <div className="shell py-[clamp(72px,7.5vw,124px)]">
         <div className="grid items-end gap-x-16 gap-y-10 lg:grid-cols-[1.35fr_1fr]">
           <div>
-            <h2 className="display-lg max-w-[13ch] !text-white">What happens when you press send</h2>
+            <Rise className="max-w-[13ch] !text-white">What happens when you press send</Rise>
             <p className="lead mt-6">
               This is the kind of system behind the chat platform I work on. Send a message and follow it, or choose a part
               to see its job.
@@ -148,7 +150,7 @@ const System = () => {
               <Send size={18} aria-hidden="true" /> {sending ? "On its way" : "Send a message"}
             </button>
           </div>
-          <div ref={panelRef} role="status" className="min-h-[196px] scroll-mt-4 rounded-[20px] border border-white/25 p-6 sm:p-7">
+          <div ref={panelRef} role="status" className="min-h-[196px] rounded-[20px] border border-white/25 p-6 sm:p-7">
             <p className="display-sm font-display">{part.name}</p>
             <p className="mt-2 text-lg leading-snug">{part.text}</p>
           </div>
@@ -156,7 +158,7 @@ const System = () => {
 
         <div
           ref={boardRef}
-          className="relative mx-auto mt-12 w-full max-w-[420px] scroll-mb-28 lg:scroll-mb-8 md:max-w-none"
+          className="relative mx-auto mt-12 w-full max-w-[420px] md:max-w-none"
           style={{ aspectRatio: `${width} / ${height}` }}
         >
           <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true" className="absolute inset-0 h-full w-full overflow-visible">
@@ -203,7 +205,7 @@ const System = () => {
           })}
         </div>
       </div>
-    </section>
+    </Unfold>
   );
 };
 

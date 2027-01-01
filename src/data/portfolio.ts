@@ -8,6 +8,9 @@ export const profile = {
   phoneHref: "tel:+923219509045",
   github: "https://github.com/Ubaid-Sheikh",
   linkedin: "https://www.linkedin.com/in/ubaid018",
+  instagram: "https://www.instagram.com/ubaid.exe",
+  instagramName: "@ubaid.exe",
+  whatsapp: "https://wa.me/923219509045",
   resume: "/resume.pdf",
 };
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
+import { animate, motion, useMotionValue, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, Send } from "lucide-react";
 import Arrow from "@/components/Arrow";
 import Code from "@/components/Code";
@@ -7,6 +7,7 @@ import DotGrid from "@/components/DotGrid";
 import OpenToWork from "@/components/OpenToWork";
 import Frame from "@/components/Frame";
 import Window from "@/components/Window";
+import { glideTo } from "@/lib/scroll";
 import { candles } from "@/components/art/candles";
 import { profile } from "@/data/portfolio";
 
@@ -45,6 +46,11 @@ const Hero = ({ ready }: { ready: boolean }) => {
   const messy = canDrag && !still;
   const priceX = useMotionValue(messy ? -44 : 0);
   const priceY = useMotionValue(messy ? 34 : 0);
+  // On wide screens the windows leave a little faster than the text.
+  const [drift] = useState(() => (!still && window.matchMedia("(min-width: 1024px)").matches ? -130 : 0));
+  const { scrollYProgress } = useScroll({ target: boardRef, offset: ["start start", "end start"] });
+  const windowsY = useTransform(scrollYProgress, [0, 1], [0, drift]);
+
   const [typed, setTyped] = useState("");
   const [sent, setSent] = useState(false);
   const [selected, setSelected] = useState(false);
@@ -60,8 +66,10 @@ const Hero = ({ ready }: { ready: boolean }) => {
 
     /** A point inside an element, measured on the board. */
     const pointOf = (element: HTMLElement | null, fx: number, fy: number) => {
-      const board = boardRef.current!.getBoundingClientRect();
-      const box = element!.getBoundingClientRect();
+      // The page may have changed while an animation was running.
+      if (!boardRef.current || !element) return [x.get(), y.get()];
+      const board = boardRef.current.getBoundingClientRect();
+      const box = element.getBoundingClientRect();
       return [box.left - board.left + box.width * fx, box.top - board.top + box.height * fy];
     };
     const moveTo = async ([toX, toY]: number[], duration: number) => {
@@ -158,7 +166,16 @@ const Hero = ({ ready }: { ready: boolean }) => {
           I build email, chat and trading products that people use together, from the React screen down to the servers.
         </p>
         <div className="pointer-events-auto mt-8 flex flex-wrap gap-3">
-          <a href="#work" className="btn btn-navy">
+          <a
+            href="#work"
+            className="btn btn-navy"
+            onClick={(e) => {
+              const work = document.getElementById("work");
+              if (!work) return;
+              e.preventDefault();
+              glideTo(work, "start");
+            }}
+          >
             See my work <ArrowDown size={18} aria-hidden="true" />
           </a>
           <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn btn-line">
@@ -167,8 +184,9 @@ const Hero = ({ ready }: { ready: boolean }) => {
         </div>
       </div>
 
-      <div
+      <motion.div
         aria-hidden="true"
+        style={{ y: windowsY }}
         className="relative mx-auto mt-14 h-[470px] w-[min(100%,520px)] select-none leading-normal lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-full lg:w-[48%] xl:w-[50%]"
       >
         <motion.div {...drag} className="absolute right-[5%] top-[196px] w-[min(88%,470px)] lg:right-[9%] lg:top-[55%]">
@@ -221,7 +239,7 @@ const Hero = ({ ready }: { ready: boolean }) => {
             </svg>
           </Window>
         </motion.div>
-      </div>
+      </motion.div>
 
       <motion.div
         aria-hidden="true"

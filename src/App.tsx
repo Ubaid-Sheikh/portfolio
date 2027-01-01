@@ -10,7 +10,8 @@ import SkillsPage from "./pages/SkillsPage";
 import ProjectsPage from "./pages/ProjectsPage";
 import ContactPage from "./pages/ContactPage";
 import NotFound from "./pages/NotFound";
-import ScrollToTop from "./components/ScrollToTop";
+import { MotionConfig } from "framer-motion";
+import ScrollManager from "./components/ScrollManager";
 import Cursor from "./components/Cursor";
 import Dock from "./components/Dock";
 
@@ -19,12 +20,13 @@ const queryClient = new QueryClient();
 const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
+      <MotionConfig reducedMotion="user">
       <TooltipProvider>
         <Toaster />
         <Sonner />
         <BrowserRouter>
           <Cursor />
-          <ScrollToTop />
+          <ScrollManager />
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/about" element={<AboutPage />} />
@@ -38,6 +40,7 @@ const App = () => {
           <Dock />
         </BrowserRouter>
       </TooltipProvider>
+      </MotionConfig>
     </QueryClientProvider>
   );
 };

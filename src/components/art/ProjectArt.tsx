@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Lock, Mic, MonitorUp, PhoneOff, Search, ShieldAlert } from "lucide-react";
 import type { ArtKind } from "@/data/portfolio";
 import { candles } from "@/components/art/candles";
@@ -141,12 +143,20 @@ const grounds: Record<ArtKind, string> = {
 /** A product illustration on its own ground. */
 const ProjectArt = ({ kind, className }: { kind: ArtKind; className?: string }) => {
   const Art = art[kind];
+  const ref = useRef<HTMLDivElement>(null);
+  const still = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  // The picture drifts a little slower than the card around it.
+  const y = useTransform(scrollYProgress, [0, 1], [26, -26]);
   return (
     <div
+      ref={ref}
       aria-hidden="true"
       className={cn("flex select-none items-center justify-center overflow-hidden p-5 leading-normal sm:p-9", grounds[kind], className)}
     >
-      <Art />
+      <motion.div style={still ? undefined : { y }} className="flex w-full justify-center">
+        <Art />
+      </motion.div>
     </div>
   );
 };

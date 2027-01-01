@@ -9,6 +9,7 @@ import Background from "@/components/Background";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import PageLoader from "@/components/PageLoader";
+import Rise from "@/components/motion/Rise";
 import { profile } from "@/data/portfolio";
 
 const Index = () => {
@@ -26,7 +27,7 @@ const Index = () => {
         <section className="section">
           <div className="shell">
             <div className="mb-16 flex flex-wrap items-end justify-between gap-x-12 gap-y-6 lg:mb-24">
-              <h2 className="display-lg">Where I've worked</h2>
+              <Rise>Where I've worked</Rise>
               <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn btn-line">
                 Open my resume
               </a>
@@ -37,7 +38,7 @@ const Index = () => {
 
         <section className="pb-[var(--section)]">
           <div className="shell">
-            <h2 className="display-lg mb-6">Tools I use</h2>
+            <Rise className="mb-6">Tools I use</Rise>
             <Tools />
           </div>
         </section>
@@ -45,7 +46,7 @@ const Index = () => {
         <section className="pb-[var(--section)]">
           <div className="shell">
             <div className="mb-14 grid gap-x-16 gap-y-6 lg:grid-cols-[1.2fr_1fr]">
-              <h2 className="display-lg max-w-[14ch]">I studied how software gets attacked</h2>
+              <Rise className="max-w-[14ch]">I studied how software gets attacked</Rise>
               <div className="lg:pt-2">
                 <p className="lead">
                   My degree is in cyber security, and my final year project caught attacks as they happened. I still ask the

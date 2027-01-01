@@ -1,7 +1,9 @@
+import { motion } from "framer-motion";
+import { float } from "@/components/motion/float";
 import { moreProjects } from "@/data/portfolio";
 
 const MoreProjects = () => (
-  <div className="mt-16 lg:mt-24">
+  <motion.div {...float()} className="mt-16 lg:mt-24">
     <h2 className="display-md">Also worked on, at RTechnologies</h2>
     <div className="mt-7 grid border-t-2 border-teal md:grid-cols-3">
       {moreProjects.map((project) => (
@@ -11,7 +13,7 @@ const MoreProjects = () => (
         </article>
       ))}
     </div>
-  </div>
+  </motion.div>
 );
 
 export default MoreProjects;

@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { float } from "@/components/motion/float";
 import { experience } from "@/data/portfolio";
 
 /** Jobs along a line that fills in as you read down. */
@@ -28,14 +29,14 @@ const Experience = () => {
             <p className="mt-1.5 text-lg font-semibold text-teal">{job.role}</p>
             <p className="text-slate">{job.period}</p>
           </div>
-          <div className="lg:pl-16">
+          <motion.div {...float()} className="lg:pl-16">
             <p className="display-sm max-w-[44ch] text-navy">{job.summary}</p>
             <ul className="mt-6 max-w-[66ch] list-disc space-y-3 pl-5 marker:text-teal">
               {job.points.map((point) => (
                 <li key={point}>{point}</li>
               ))}
             </ul>
-          </div>
+          </motion.div>
         </article>
       ))}
     </div>

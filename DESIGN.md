@@ -9,7 +9,7 @@
 **Tone**: plain and friendly. Simple English, short sentences.
 
 **Interaction tier**: L3 in the home hero and the system drawing, L1 everywhere else
-**Dependencies**: framer-motion, Canvas 2D for the dots. No WebGL.
+**Dependencies**: framer-motion, Lenis (smooth wheel), Canvas 2D for the dots. No WebGL.
 
 ## 2. Color Palette & Roles
 
@@ -37,9 +37,9 @@ All self-hosted with Fontsource. Sizes are the classes `.display-xl`, `.display-
 
 ## 4. Component Stylings
 
-- **Dock** (`Dock.tsx`): the only navigation. A floating toolbar, down the left side from 1024px and along the bottom below that. The navy tile slides to the current page. Icons only on phones.
+- **Dock** (`Dock.tsx`): the only navigation. A floating toolbar, down the left side from 1024px and along the bottom below that. The navy tile slides to the current page. Small thin icons only, no labels. The name slides out on hover or keyboard focus.
 - **Open to Work** (`OpenToWork.tsx`): teal tag in the top right corner of every page. Links to Contact.
-- **Quick menu** (`CommandMenu.tsx`): Ctrl K or Cmd K. Pages, projects, links, copy email.
+- **Quick menu** (`CommandMenu.tsx`): Opened by the search icon, Ctrl K or Cmd K. Pages, projects, links, copy email.
 - **Buttons**: `.btn-navy` main, `.btn-line` second, `.btn-white` on dark. All have hover, press, focus and disabled states.
 - **Frame** (`Frame.tsx`): selection box with four handles. One on each page, around the title.
 - **Window** (`Window.tsx`): app window for illustrations, light or dark.
@@ -51,7 +51,7 @@ All self-hosted with Fontsource. Sizes are the classes `.display-xl`, `.display-
 - `.shell`: 1360px wide with fluid gutters. `.section`: fluid space above and below.
 - Text is left aligned.
 - Projects sit in a 7/5 then 5/7 grid, so cards are never all the same.
-- Content keeps clear of the dock: 120px on the left on wide screens, space under the footer on small ones.
+- Content keeps clear of the dock: 104px on the left on wide screens, space under the footer on small ones.
 
 ## 6. Depth & Elevation
 
@@ -63,9 +63,11 @@ Only things that float have a shadow: windows, illustrations and the dock (`.lif
 - **Dots**: swell around the pointer. Nothing runs while the pointer is still.
 - **Visitor's cursor**: sits exactly on the real pointer and names what it can do through `data-cursor`. Mouse only. Text fields keep the normal cursor.
 - **System drawing**: "Send a message" moves a dot through each part and explains it.
+- **Scrolling** (`lib/scroll.ts`): the wheel glides with Lenis. It shares one frame loop with framer-motion.
+- **On scroll** (`components/motion/`): `Rise` lifts heading words, `float` brings in cards, `Unfold` opens the colored sections, pictures drift inside project cards. Only transform, opacity and clip-path move.
 - **Experience**: the line fills in while reading.
 - **Intro**: a frame is drawn around the name, once per visit, about one second.
-- **Reduced motion**: normal cursor, no intro, finished hero, the system drawing changes step without movement.
+- **Reduced motion**: normal scrolling and cursor, no intro, finished hero, the system drawing changes step without movement.
 
 ## 8. Do's and Don'ts
 
@@ -76,7 +78,7 @@ Only things that float have a shadow: windows, illustrations and the dock (`.lif
 - Don't add colors outside the palette.
 - Don't make the custom cursor lag behind the pointer.
 - Don't use objects that have nothing to do with software.
-- Don't fade in every section on scroll.
+- Don't add scroll effects other than Rise, float, Unfold and the picture drift.
 - Don't use capitals for labels, or small labels above headings.
 - Don't show example data as if it were real.
 
@@ -84,5 +86,5 @@ Only things that float have a shadow: windows, illustrations and the dock (`.lif
 
 - **1024px and up**: hero windows beside the text, code window in page headers.
 - **768px to 1023px**: hero windows below the text, one column.
-- **Below 768px**: dock shows icons only, the system drawing runs from top to bottom.
+- **Below 768px**: the system drawing runs from top to bottom.
 - Touch targets are at least 40px wide and 44px high. Checked from 320px to 1920px.

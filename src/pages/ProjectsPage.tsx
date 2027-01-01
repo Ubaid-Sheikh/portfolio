@@ -2,6 +2,8 @@ import PageLayout from "@/components/PageLayout";
 import ProjectArt from "@/components/art/ProjectArt";
 import MoreProjects from "@/components/MoreProjects";
 import Contact from "@/components/Contact";
+import { motion } from "framer-motion";
+import { float } from "@/components/motion/float";
 import { moreProjects, projects } from "@/data/portfolio";
 
 const code = `const projects = [
@@ -21,7 +23,7 @@ const ProjectsPage = () => (
           {projects.map((project) => (
             <article key={project.id} id={project.id} className="grid gap-x-[clamp(32px,5vw,80px)] gap-y-8 lg:grid-cols-[1.25fr_1fr]">
               <ProjectArt kind={project.art} className="min-h-[400px] rounded-[24px] sm:min-h-[520px] lg:sticky lg:top-8 lg:self-start" />
-              <div className="lg:py-4">
+              <motion.div {...float()} className="lg:py-4">
                 <h2 className="display-md !text-[clamp(1.9rem,3.2vw,3rem)]">{project.title}</h2>
                 <p className="mt-3 text-slate">{project.context}</p>
                 <p className="lead mt-6">{project.summary}</p>
@@ -39,7 +41,7 @@ const ProjectsPage = () => (
                     </li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             </article>
           ))}
         </div>
