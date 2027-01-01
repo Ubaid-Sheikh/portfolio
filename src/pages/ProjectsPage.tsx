@@ -2,13 +2,19 @@ import PageLayout from "@/components/PageLayout";
 import ProjectPlate, { ProjectFacts } from "@/components/ProjectPlate";
 import { MoreProjects } from "@/components/Projects";
 import Contact from "@/components/Contact";
-import { projects } from "@/data/portfolio";
+import { moreProjects, projects } from "@/data/portfolio";
+
+const code = `const projects = [
+${projects.map((project) => `  "${project.title}",`).join("\n")}
+${moreProjects.map((project) => `  "${project.title}",`).join("\n")}
+];`;
 
 const ProjectsPage = () => (
   <PageLayout
     title={["Projects"]}
     intro="Most of this is private company software, so the pictures are illustrations and not screenshots. Ask me and I'll explain how any of it works."
-    engraving="shield"
+    file="projects.ts"
+    code={code}
   >
     <section className="section bg-midnight">
       <div className="shell">

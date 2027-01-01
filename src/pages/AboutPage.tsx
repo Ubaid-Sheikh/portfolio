@@ -1,13 +1,23 @@
 import PageLayout from "@/components/PageLayout";
 import Background from "@/components/Background";
 import Contact from "@/components/Contact";
-import { profile } from "@/data/portfolio";
+import { education, languages, profile } from "@/data/portfolio";
+import { list } from "@/lib/utils";
+
+const code = `const ubaidullah = {
+  role: "${profile.role}",
+  company: "${profile.company}",
+  city: "${profile.location}",
+  studied: "${education.degree}",
+  speaks: ${list(languages)},
+};`;
 
 const AboutPage = () => (
   <PageLayout
     title={["I'm Ubaidullah"]}
     intro={`A full stack developer at ${profile.company}, living in ${profile.location}. I like the part of software most people never see: the part that keeps working.`}
-    engraving="rosette"
+    file="ubaidullah.ts"
+    code={code}
   >
     <section className="section on-light bg-porcelain text-navy">
       <div className="shell">

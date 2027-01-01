@@ -3,7 +3,7 @@ import type { ArtKind, Project } from "@/data/portfolio";
 import Engraving, { type Pattern } from "@/components/Engraving";
 import ProjectArt from "@/components/art/ProjectArt";
 
-/** Every project gets its own engraving. */
+/** Every project gets its own line pattern. */
 const engravings: Record<ArtKind, Pattern> = {
   email: "petals",
   chat: "twin",

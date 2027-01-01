@@ -4,6 +4,14 @@ import { Loader2, Send } from "lucide-react";
 import PageLayout from "@/components/PageLayout";
 import { profile } from "@/data/portfolio";
 
+const code = `await sendMessage({
+  to: "${profile.email}",
+  subject: "Your project",
+  message: "A few lines are enough",
+});
+
+// I will reply to your email`;
+
 const emptyForm = { name: "", email: "", subject: "", message: "" };
 
 type Status = { type: "idle" | "sending" | "sent" } | { type: "failed"; reason: string };
@@ -62,7 +70,8 @@ const ContactPage = () => {
     <PageLayout
       title={["Write to me"]}
       intro="Tell me about the work, or just the idea. A few lines are enough to start."
-      engraving="twin"
+      file="contact.ts"
+      code={code}
     >
       <section className="section ground-contact">
         <div className="shell grid gap-x-[clamp(40px,8vw,150px)] gap-y-16 lg:grid-cols-[1.6fr_1fr]">

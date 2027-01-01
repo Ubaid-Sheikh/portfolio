@@ -1,13 +1,26 @@
 import PageLayout from "@/components/PageLayout";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
-import { profile } from "@/data/portfolio";
+import { experience, profile } from "@/data/portfolio";
+
+const code = `const experience = [
+${experience
+  .map(
+    (job) => `  {
+    company: "${job.company}",
+    role: "${job.role}",
+    when: "${job.period}",
+  },`,
+  )
+  .join("\n")}
+];`;
 
 const ExperiencePage = () => (
   <PageLayout
     title={["Experience"]}
     intro="I started as an intern on client projects. Now I build and run products used for email, chat and trading."
-    engraving="petals"
+    file="experience.ts"
+    code={code}
   >
     <section className="section on-light bg-porcelain text-navy">
       <div className="shell">

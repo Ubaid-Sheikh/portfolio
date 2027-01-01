@@ -1,5 +1,6 @@
 @import "@fontsource/italiana/400.css";
 @import "@fontsource-variable/hanken-grotesk/index.css";
+@import "@fontsource-variable/geist-mono/index.css";
 
 @tailwind base;
 @tailwind components;
@@ -18,6 +19,7 @@
     --haze: 174 183 212;
     --steel: 74 84 120;
     --ruby: 228 104 124;
+    --sky: 142 170 255;
     --error: 255 164 164;
 
     /* shadcn/ui tokens, mapped onto the palette */
@@ -282,7 +284,7 @@
       rgb(var(--midnight));
   }
 
-  .ground-dial {
+  .ground-tools {
     background:
       radial-gradient(56% 64% at 26% 48%, rgb(var(--sapphire) / 0.55), transparent 74%),
       rgb(var(--navy));
@@ -300,8 +302,8 @@
       rgb(var(--midnight));
   }
 
-  /* Home: the watch that opens */
-  .movement-stage {
+  /* Home: the layers of an app */
+  .stack-stage {
     position: sticky;
     top: 0;
     height: 100vh;
@@ -309,18 +311,39 @@
     overflow: hidden;
   }
 
-  .movement-copy {
+  .stack-view {
+    --scale: 0.54;
+    position: absolute;
+    left: 50%;
+    top: 30%;
+    width: 600px;
+    height: 400px;
+    transform: translate(-54%, -46%) scale(var(--scale));
+    perspective: 1900px;
+  }
+
+  /* Darkens the layers further back. Cheaper to animate than a filter. */
+  .stack-layer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: rgb(var(--midnight));
+    opacity: var(--shade, 0);
+  }
+
+  .stack-copy {
     position: relative;
     margin-top: -100vh;
     margin-top: -100svh;
     pointer-events: none;
   }
 
-  .movement-copy a {
+  .stack-copy a {
     pointer-events: auto;
   }
 
-  .movement-step {
+  .stack-step {
     min-height: 100vh;
     min-height: 100svh;
     display: flex;
@@ -328,51 +351,96 @@
     padding-block: calc(var(--nav-height) + 16px) clamp(32px, 6vh, 64px);
   }
 
-  .movement-scrim {
+  .stack-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgb(var(--midnight) / 0.97) 30%, rgb(var(--midnight) / 0.7) 46%, transparent 60%);
+    background: linear-gradient(to top, rgb(var(--midnight) / 0.97) 40%, rgb(var(--midnight) / 0.6) 50%, transparent 58%);
   }
 
-  /* Small phones: less room, so the copy gets smaller and sits on firmer ground. */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .stack-view {
+      --scale: 1.05;
+    }
+  }
+
+  /* Small phones: less room, so the copy gets smaller. */
   @media (max-width: 1023px) and (max-height: 700px) {
-    .movement-step {
+    .stack-view {
+      --scale: 0.36;
+      top: 21%;
+    }
+
+    .stack-step {
       padding-bottom: 24px;
     }
 
-    .movement-step .display-xl {
+    .stack-step .display-xl {
       font-size: 2.5rem;
     }
 
-    .movement-step .lead {
+    .stack-step .lead {
       margin-top: 1rem;
       font-size: 1rem;
       line-height: 1.5;
     }
 
-    .movement-step .lead + div {
+    .stack-step .lead + div {
       margin-top: 1.25rem;
     }
 
-    .movement-step .btn {
+    .stack-step .btn {
       min-height: 46px;
-      padding-inline: 1.15rem;
-    }
-
-    .movement-scrim {
-      background: linear-gradient(to top, rgb(var(--midnight) / 0.97) 46%, rgb(var(--midnight) / 0.72) 62%, transparent 78%);
+      padding-inline: 1.1rem;
     }
   }
 
   @media (min-width: 1024px) {
-    .movement-step {
+    .stack-view {
+      --scale: 0.86;
+      left: auto;
+      right: clamp(48px, 7.5vw, 190px);
+      top: 56%;
+      transform: translateY(-50%) scale(var(--scale));
+      transform-origin: right center;
+    }
+
+    .stack-step {
       align-items: center;
       padding-bottom: 16px;
     }
 
-    .movement-scrim {
-      background: linear-gradient(to right, rgb(var(--midnight) / 0.9) 12%, rgb(var(--midnight) / 0.55) 34%, transparent 50%);
+    .stack-scrim {
+      display: none;
     }
+  }
+
+  @media (min-width: 1360px) {
+    .stack-view {
+      --scale: 1.1;
+    }
+  }
+
+  @media (min-width: 1700px) and (min-height: 860px) {
+    .stack-view {
+      --scale: 1.3;
+    }
+  }
+
+  .live-row {
+    animation: live-row 4.2s linear infinite;
+  }
+
+  .queue-item {
+    animation: queue-item 2s ease-in-out infinite;
+  }
+
+  .typed {
+    width: calc(var(--letters) * 1ch);
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 0.09em solid rgb(var(--gilt));
+    box-sizing: content-box;
+    animation: typed 0.85s steps(var(--letters)) both;
   }
 
   /* Project plates lean gently toward the pointer */
@@ -380,15 +448,29 @@
     transform: perspective(1400px) rotateX(calc(var(--lean-y, 0) * -5deg)) rotateY(calc(var(--lean-x, 0) * 7deg));
     transition: transform 0.5s var(--ease-out);
   }
+}
 
-  /* Tools dial */
-  .dial-ring {
-    transform-origin: 500px 500px;
-    transition: transform 1.6s cubic-bezier(0.3, 0, 0.1, 1);
+@keyframes live-row {
+  0%,
+  22%,
+  100% {
+    background: transparent;
   }
+  3%,
+  14% {
+    background: rgb(var(--sapphire) / 0.85);
+  }
+}
 
-  .dial-tool {
-    transition: fill 0.5s, opacity 0.5s;
+@keyframes queue-item {
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes typed {
+  from {
+    width: 0;
   }
 }
 

@@ -2,13 +2,23 @@ import PageLayout from "@/components/PageLayout";
 import Tools from "@/components/Tools";
 import Contact from "@/components/Contact";
 
+const code = `const stack = {
+  interface: ["React.js", "Next.js", "Tailwind CSS"],
+  services: ["Node.js", "Express.js"],
+  live: ["WebSockets", "LiveKit"],
+  queue: ["RabbitMQ"],
+  data: ["PostgreSQL", "MongoDB", "Redis"],
+  servers: ["Debian", "Docker", "HAProxy"],
+};`;
+
 const SkillsPage = () => (
   <PageLayout
-    title={["Skills, and where", "I used them"]}
+    title={["Skills"]}
     intro="I work across the whole stack: the interface, the services behind it, and the servers they run on."
-    engraving="orbit"
+    file="stack.ts"
+    code={code}
   >
-    <section className="section ground-dial">
+    <section className="section ground-tools">
       <div className="shell">
         <Tools />
       </div>

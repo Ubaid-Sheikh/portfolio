@@ -1,7 +1,6 @@
-import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
-import Movement from "@/components/Movement";
+import Stack from "@/components/Stack";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
 import Tools from "@/components/Tools";
@@ -12,17 +11,12 @@ import PageLoader from "@/components/PageLoader";
 import { profile } from "@/data/portfolio";
 
 const Index = () => {
-  const [build, setBuild] = useState(false);
-  const [ready, setReady] = useState(false);
-  const handleDrawn = useCallback(() => setBuild(true), []);
-  const handleReady = useCallback(() => setReady(true), []);
-
   return (
     <>
-      <PageLoader onDrawn={handleDrawn} onDone={handleReady} />
+      <PageLoader />
       <Navigation />
       <main>
-        <Movement build={build} ready={ready} />
+        <Stack />
         <Projects />
 
         <section className="section on-light bg-porcelain text-navy">
@@ -37,7 +31,7 @@ const Index = () => {
           </div>
         </section>
 
-        <section className="section ground-dial">
+        <section className="section ground-tools">
           <div className="shell">
             <h2 className="display-lg mb-12 lg:mb-16">
               <span className="block">Every tool, </span>

@@ -170,26 +170,31 @@ export const certifications = ["CCNAv7: Introduction to Networks", "Microsoft Of
 
 export const languages = ["English", "Urdu", "Punjabi"];
 
-/** The parts of the watch on the home page, in the order they come out. */
-export const movementSteps = [
+/** The layers on the home page, from what people see down to the data. */
+export const stackSteps = [
   {
-    lines: ["The dial is", "the interface"],
-    body: "It's the only part people see, so it has to be clear at a glance. I build it with React and Next.js.",
+    title: "The interface",
+    body: "What people see and click. It has to be fast and clear, on the web and on the phone.",
+    tools: "React, Next.js, Swift",
   },
   {
-    lines: ["The hands are", "the live updates"],
-    body: "Nobody refreshes a watch. Messages, prices and calls move on their own, over WebSockets and LiveKit.",
+    title: "Live updates",
+    body: "Messages, prices and calls appear on their own. Nobody has to refresh the page.",
+    tools: "WebSockets, LiveKit",
   },
   {
-    lines: ["The gears are", "the services"],
-    body: "Small Node.js services with one job each, turning together. HAProxy shares the load between them.",
+    title: "The services",
+    body: "Small services with one job each, running on Debian servers with the load shared between them.",
+    tools: "Node.js, Express.js, HAProxy",
   },
   {
-    lines: ["The escapement", "is the queue"],
-    body: "This part lets the power through one beat at a time. RabbitMQ does the same with work, so a busy moment doesn't flood the system.",
+    title: "The queue",
+    body: "Slow work waits in line and runs in the background, so the app stays quick when it gets busy.",
+    tools: "RabbitMQ",
   },
   {
-    lines: ["The springs", "hold the data"],
-    body: "PostgreSQL is the large one. Redis is the small one beside it, for data that has to be reached quickly.",
+    title: "The database",
+    body: "Everything is stored in a cluster, and the data people ask for most is kept close by.",
+    tools: "PostgreSQL, Redis",
   },
 ];

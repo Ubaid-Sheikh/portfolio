@@ -20,6 +20,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"Hanken Grotesk Variable"', "system-ui", "sans-serif"],
+        mono: ['"Geist Mono Variable"', "ui-monospace", "monospace"],
         display: ["Italiana", "Didot", "serif"],
       },
       colors: {
@@ -33,6 +34,7 @@ export default {
         haze: "rgb(var(--haze) / <alpha-value>)",
         steel: "rgb(var(--steel) / <alpha-value>)",
         ruby: "rgb(var(--ruby) / <alpha-value>)",
+        sky: "rgb(var(--sky) / <alpha-value>)",
         error: "rgb(var(--error) / <alpha-value>)",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

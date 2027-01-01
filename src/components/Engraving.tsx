@@ -1,11 +1,8 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-/**
- * Guilloché: the fine line patterns engraved on watch dials and printed on
- * banknotes to stop copying. Each one is drawn from a small formula.
- */
-export type Pattern = "rosette" | "petals" | "orbit" | "twin" | "tide" | "shield";
+/** Fine line patterns behind the illustrations. Each one is drawn from a small formula. */
+export type Pattern = "petals" | "twin" | "tide" | "shield";
 
 /** A point on line `i` (0 to 1) at position `t` (0 to 1). Coordinates run from -1 to 1. */
 type Curve = (i: number, t: number) => [number, number];
@@ -14,25 +11,10 @@ const TAU = Math.PI * 2;
 const polar = (r: number, angle: number): [number, number] => [Math.cos(angle) * r, Math.sin(angle) * r];
 
 const patterns: Record<Pattern, { lines: number; steps: number; fill?: boolean; curve: Curve }> = {
-  rosette: {
-    lines: 44,
-    steps: 720,
-    curve: (i, t) => polar(0.66 + 0.3 * Math.cos(t * TAU * 12 + i * TAU) * Math.cos(t * TAU * 3 + i * Math.PI), t * TAU),
-  },
   petals: {
     lines: 56,
     steps: 640,
     curve: (i, t) => polar((0.18 + 0.68 * i) * (1 + 0.13 * Math.sin(t * TAU * 8 + i * 9)), t * TAU),
-  },
-  orbit: {
-    lines: 60,
-    steps: 360,
-    curve: (i, t) => {
-      const turn = i * Math.PI;
-      const x = 0.97 * Math.cos(t * TAU);
-      const y = 0.4 * Math.sin(t * TAU);
-      return [x * Math.cos(turn) - y * Math.sin(turn), x * Math.sin(turn) + y * Math.cos(turn)];
-    },
   },
   twin: {
     lines: 52,
